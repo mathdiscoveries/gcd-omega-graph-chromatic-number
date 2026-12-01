@@ -18,12 +18,12 @@ sources:
   - title: "Chromatic number pi(n/2^k) + 1 for the graph joining x and y when gcd(x, y) has exactly k prime factors"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/gcd-omega-graph-chromatic-number"
+    id: "https://doi.org/10.5281/zenodo.24726026"
     type: paper
-    location: "https://mathdiscoveries.org/results/gcd-omega-graph-chromatic-number"
+    location: "https://doi.org/10.5281/zenodo.24726026"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/gcd-omega-graph-chromatic-number."
 
 related_formalizations: []
 

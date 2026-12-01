@@ -19,6 +19,11 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "https://doi.org/10.5281/zenodo.24726026",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://mathdiscoveries.org/results/gcd-omega-graph-chromatic-number",
       "relation": "isSupplementTo",
       "resource_type": "other"
