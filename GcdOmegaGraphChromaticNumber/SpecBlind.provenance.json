@@ -1,0 +1,37 @@
+{
+  "model": "gemini-4-carbon-high",
+  "family": "google",
+  "role": "lean-spec-blind",
+  "claims_md_sha256": "f5e19021d16831e5e5933c6a5216a7ee6af320325d7bf28e99f0d9d5039c4791",
+  "specblind_lean_sha256": "78bc919376a72c18a87b41c1f1974c1ac24c6c627ec6dc87584295952a4969be",
+  "theorems": [
+    "GcdOmegaBlind.chromaticNumber_gcdOmegaGraph",
+    "GcdOmegaBlind.lpfColoring_proper",
+    "GcdOmegaBlind.subcritical_edgeless",
+    "GcdOmegaBlind.baseClique_isNClique",
+    "GcdOmegaBlind.chromaticNumber_ge_primeCounting_succ",
+    "GcdOmegaBlind.scaling_chromaticNumber_le"
+  ],
+  "definitions": [
+    "GcdOmegaBlind.Vertex",
+    "GcdOmegaBlind.gcdOmegaGraph",
+    "GcdOmegaBlind.lpfColoring",
+    "GcdOmegaBlind.baseClique"
+  ],
+  "ambiguities": [
+    "Vertex representation: {1, ..., n} is formalized as the subtype { x : Nat // x in Finset.Icc 1 n } (GcdOmegaBlind.Vertex n), avoiding 0-indexed shifts and providing Fintype/DecidableEq instances automatically.",
+    "Omega multiplicity: Omega(m) is formalized via ArithmeticFunction.cardFactors (length of Nat.primeFactorsList), which counts prime factors with multiplicity and satisfies cardFactors 1 = 0; for vertices x, y >= 1, Nat.gcd x.1 y.1 >= 1.",
+    "Floor division and prime counting: since n >= 0 and 2^k > 0, floor(n / 2^k) equals natural integer division n / 2 ^ k; pi(u) is formalized via Nat.primeCounting (primes <= m), and in C2 integer primes p <= n / 2^k are equivalently given by Nat.primesLE (n / 2 ^ k).",
+    "Hypotheses n >= 1 and k >= 0: k : Nat encodes k >= 0; 1 <= n is explicit on C, C0, C1, C2 (lower bound), and C3 because Finset.Icc 1 0 is empty with chromaticNumber = 0, whereas in C2 (clique) 2 * 2 ^ k <= n already entails 2 <= n.",
+    "Chromatic number codomain: in Mathlib v4.35.0 SimpleGraph.chromaticNumber has type ENat (Nat with top), so RHS values such as Nat.primeCounting (n / 2 ^ k) + 1 are cast from Nat to ENat.",
+    "Scaling (C3) subtraction and nonisolated subgraph: Nat.Prime q implies q >= 2 and 2 ^ K * q >= 2, so Nat subtraction in q - 1 and 2 ^ K * q - 1 is exact; the induced subgraph on nonisolated vertices is formalized via G.induce {v | not (G.IsIsolated v)} and SimpleGraph.Colorable."
+  ],
+  "elaboration": {
+    "exit_code": 0,
+    "log_path": "logs/build.log",
+    "exit_path": "logs/build.exit",
+    "sorry_warnings": 6,
+    "other_warnings": 0,
+    "errors": 0
+  }
+}

@@ -1,0 +1,6 @@
+'GcdOmegaGraphChromaticNumber.chromaticNumber_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.coprimeColour_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.small_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.scaled_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.chromaticNumber_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.plateau_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]

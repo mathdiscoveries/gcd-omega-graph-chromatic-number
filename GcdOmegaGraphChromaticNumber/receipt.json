@@ -1,0 +1,1796 @@
+{
+  "status": "PASS",
+  "mode": "full_kernel_build",
+  "verify_file": "GcdOmegaGraphChromaticNumber/Verify.lean",
+  "declarations_verified": 6,
+  "axioms_stdout_sha256": "68300f4dcd3d5657eeed4a4c1bb5b0d17210bd91d57247d3dc34c3dec81ca5d0",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 35,
+      "kind": "division_operator",
+      "declaration": "GcdOmegaGraphChromaticNumber.chromaticNumber_eq",
+      "snippet": "(graph n k).chromaticNumber = ((Nat.primeCounting (n / 2 ^ k) + 1 : ℕ) : ℕ∞)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 53,
+      "kind": "division_operator",
+      "declaration": "GcdOmegaGraphChromaticNumber.chromaticNumber_lower",
+      "snippet": "((Nat.primeCounting (n / 2 ^ k) + 1 : ℕ) : ℕ∞) ≤ (graph n k).chromaticNumber",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 58,
+      "kind": "nat_truncating_sub",
+      "declaration": "GcdOmegaGraphChromaticNumber.plateau_scaling",
+      "snippet": "(colour : ((graph (2 ^ K * q - 1) K).induce",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 28,
+      "kind": "division_operator",
+      "declaration": "GcdOmegaGraphChromaticNumber.scaledClique",
+      "snippet": "(2^k ∣ x.val+1 ∧ ((x.val+1)/2^k).Prime)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 49,
+      "kind": "division_operator",
+      "declaration": "GcdOmegaGraphChromaticNumber.scaled_clique",
+      "snippet": "(scaledClique n k).card = Nat.primeCounting (n / 2 ^ k) + 1",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 44,
+      "kind": "division_operator",
+      "declaration": "GcdOmegaGraphChromaticNumber.small_ratio",
+      "snippet": "graph n k = ⊥ ∧ (graph n k).chromaticNumber = 1 ∧ Nat.primeCounting (n / 2 ^ k) = 0",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": false,
+    "kernel_bound": true,
+    "total_claims": 6,
+    "exact_lean_claims": 6,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 6,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "g11_summary": "6 of 6 claims exact in Lean",
+    "auditors_count": 1,
+    "errors": []
+  },
+  "fidelity_evidence_sha256": "ebbeb606e5e999e9fae40fa816d7ccebdfbc8ca4b91fa395a12e88c572a37cce",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "GcdOmegaGraphChromaticNumber.chromaticNumber_eq": "∀ (n k : Nat),   instLENat.le 1 n →     Eq (GcdOmegaGraphChromaticNumber.graph n k).chromaticNumber       (instHAdd.hAdd (instHDiv.hDiv n (instHPow.hPow 2 k)).primeCounting 1).cast",
+      "GcdOmegaGraphChromaticNumber.coprimeColour_proper": "∀ (n : Nat),   instLENat.le 1 n →     And       (∀ (x : Fin n), instLENat.le (GcdOmegaGraphChromaticNumber.coprimeColour (instHAdd.hAdd x.val 1)) n.primeCounting)       (∀ (x y : Fin n),         (GcdOmegaGraphChromaticNumber.graph n 0).Adj x y →           Ne (GcdOmegaGraphChromaticNumber.coprimeColour (instHAdd.hAdd x.val 1))             (GcdOmegaGraphChromaticNumber.coprimeColour (instHAdd.hAdd y.val 1)))",
+      "GcdOmegaGraphChromaticNumber.small_ratio": "∀ (n k : Nat),   instLENat.le 1 n →     instLTNat.lt n (instHMul.hMul 2 (instHPow.hPow 2 k)) →       And (Eq (GcdOmegaGraphChromaticNumber.graph n k) SimpleGraph.completeAtomicBooleanAlgebra.toBooleanAlgebra.bot)         (And (Eq (GcdOmegaGraphChromaticNumber.graph n k).chromaticNumber 1)           (Eq (instHDiv.hDiv n (instHPow.hPow 2 k)).primeCounting 0))",
+      "GcdOmegaGraphChromaticNumber.scaled_clique": "∀ (n k : Nat),   instLENat.le (instHMul.hMul 2 (instHPow.hPow 2 k)) n →     And       ((GcdOmegaGraphChromaticNumber.graph n k).IsClique         (Finset.instSetLike.coe (GcdOmegaGraphChromaticNumber.scaledClique n k)))       (Eq (GcdOmegaGraphChromaticNumber.scaledClique n k).card         (instHAdd.hAdd (instHDiv.hDiv n (instHPow.hPow 2 k)).primeCounting 1))",
+      "GcdOmegaGraphChromaticNumber.chromaticNumber_lower": "∀ (n k : Nat),   instLENat.le 1 n →     instLEENat.le (instHAdd.hAdd (instHDiv.hDiv n (instHPow.hPow 2 k)).primeCounting 1).cast       (GcdOmegaGraphChromaticNumber.graph n k).chromaticNumber",
+      "GcdOmegaGraphChromaticNumber.plateau_scaling": "∀ (q K : Nat),   Nat.Prime q →     instLENat.le (instHMul.hMul (instHPow.hPow 2 K) q) (instHPow.hPow 3 K) →       (SimpleGraph.induce               (Set.ofPred fun x =>                 Exists fun y =>                   (GcdOmegaGraphChromaticNumber.graph (instHSub.hSub (instHMul.hMul (instHPow.hPow 2 K) q) 1) K).Adj x                     y)               (GcdOmegaGraphChromaticNumber.graph (instHSub.hSub (instHMul.hMul (instHPow.hPow 2 K) q) 1) K)).Colorable           (instHAdd.hAdd (instHSub.hSub q 1).primeCounting 1) →         ∀ (n k : Nat),           instLENat.le 1 n →             instLTNat.lt n (instHMul.hMul (instHPow.hPow 2 k) q) →               instLEENat.le (GcdOmegaGraphChromaticNumber.graph n k).chromaticNumber                 (instHAdd.hAdd (instHSub.hSub q 1).primeCounting 1).cast"
+    },
+    "trusted_definition_surface": [
+      "GcdOmegaGraphChromaticNumber.coprimeColour (GcdOmegaGraphChromaticNumber.Graph)",
+      "GcdOmegaGraphChromaticNumber.graph (GcdOmegaGraphChromaticNumber.Graph)",
+      "GcdOmegaGraphChromaticNumber.graph._proof_1 (GcdOmegaGraphChromaticNumber.Graph)",
+      "GcdOmegaGraphChromaticNumber.graph._proof_2 (GcdOmegaGraphChromaticNumber.Graph)",
+      "GcdOmegaGraphChromaticNumber.scaledClique (GcdOmegaGraphChromaticNumber.Graph)"
+    ],
+    "custom_definition_count": 5,
+    "spec_comparator_checked": 11,
+    "spec_mismatches": [],
+    "stderr_tail": ""
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "GcdOmegaGraphChromaticNumber.chromaticNumber_eq": "∀ (n k : ℕ), 1 ≤ n → (GcdOmegaGraphChromaticNumber.graph n k).chromaticNumber = ↑((n / 2 ^ k).primeCounting + 1)",
+      "GcdOmegaGraphChromaticNumber.coprimeColour_proper": "∀ (n : ℕ), 1 ≤ n → (∀ (x : Fin n), GcdOmegaGraphChromaticNumber.coprimeColour (↑x + 1) ≤ n.primeCounting) ∧ ∀ (x y : Fin n), (GcdOmegaGraphChromaticNumber.graph n 0).Adj x y → GcdOmegaGraphChromaticNumber.coprimeColour (↑x + 1) ≠ GcdOmegaGraphChromaticNumber.coprimeColour (↑y + 1)",
+      "GcdOmegaGraphChromaticNumber.small_ratio": "∀ (n k : ℕ), 1 ≤ n → n < 2 * 2 ^ k → GcdOmegaGraphChromaticNumber.graph n k = ⊥ ∧ (GcdOmegaGraphChromaticNumber.graph n k).chromaticNumber = 1 ∧ (n / 2 ^ k).primeCounting = 0",
+      "GcdOmegaGraphChromaticNumber.scaled_clique": "∀ (n k : ℕ), 2 * 2 ^ k ≤ n → (GcdOmegaGraphChromaticNumber.graph n k).IsClique ↑(GcdOmegaGraphChromaticNumber.scaledClique n k) ∧ (GcdOmegaGraphChromaticNumber.scaledClique n k).card = (n / 2 ^ k).primeCounting + 1",
+      "GcdOmegaGraphChromaticNumber.chromaticNumber_lower": "∀ (n k : ℕ), 1 ≤ n → ↑((n / 2 ^ k).primeCounting + 1) ≤ (GcdOmegaGraphChromaticNumber.graph n k).chromaticNumber",
+      "GcdOmegaGraphChromaticNumber.plateau_scaling": "∀ (q K : ℕ), Nat.Prime q → 2 ^ K * q ≤ 3 ^ K → (SimpleGraph.induce {x : Fin (2 ^ K * q - 1) | ∃ (y : Fin (2 ^ K * q - 1)), (GcdOmegaGraphChromaticNumber.graph (2 ^ K * q - 1) K).Adj x y} (GcdOmegaGraphChromaticNumber.graph (2 ^ K * q - 1) K)).Colorable ((q - 1).primeCounting + 1) → ∀ (n k : ℕ), 1 ≤ n → n < 2 ^ k * q → (GcdOmegaGraphChromaticNumber.graph n k).chromaticNumber ≤ ↑((q - 1).primeCounting + 1)"
+    },
+    "statement_sha256": {
+      "GcdOmegaGraphChromaticNumber.chromaticNumber_eq": "b34f1a3ec3ca1a208d841024aeac04974f83348720862a12ec532390273b0290",
+      "GcdOmegaGraphChromaticNumber.coprimeColour_proper": "d44be350f4446c3f19b04e7b390660b73e9ac8cbe067047b8795874ad24a14f4",
+      "GcdOmegaGraphChromaticNumber.small_ratio": "62cdf1e2aa30cebe8b7c722eed3a516b1c286ad3c59077b83b17fe47911301f1",
+      "GcdOmegaGraphChromaticNumber.scaled_clique": "d9c6db9a0f68ed7dadee92908df6c2f103697d95c0e7a9f751cf9a586f7a4f16",
+      "GcdOmegaGraphChromaticNumber.chromaticNumber_lower": "da12253b22c62e6d1e04ea965f9773f8d5aea9c1aad14d3d87e8f2737a8c999c",
+      "GcdOmegaGraphChromaticNumber.plateau_scaling": "74aaf8843dd23fa6113fd48d5669d43a021daf8cca0e7225427426e2de8a26b0"
+    },
+    "binders": {
+      "GcdOmegaGraphChromaticNumber.chromaticNumber_eq": 3,
+      "GcdOmegaGraphChromaticNumber.coprimeColour_proper": 2,
+      "GcdOmegaGraphChromaticNumber.small_ratio": 4,
+      "GcdOmegaGraphChromaticNumber.scaled_clique": 3,
+      "GcdOmegaGraphChromaticNumber.chromaticNumber_lower": 3,
+      "GcdOmegaGraphChromaticNumber.plateau_scaling": 9
+    },
+    "nonvacuity": {
+      "GcdOmegaGraphChromaticNumber.chromaticNumber_eq": "∃ (n : ℕ) (k : ℕ) (_ : 1 ≤ n), True",
+      "GcdOmegaGraphChromaticNumber.coprimeColour_proper": "∃ (n : ℕ) (_ : 1 ≤ n), True",
+      "GcdOmegaGraphChromaticNumber.small_ratio": "∃ (n : ℕ) (k : ℕ) (_ : 1 ≤ n) (_ : n < 2 * 2 ^ k), True",
+      "GcdOmegaGraphChromaticNumber.scaled_clique": "∃ (n : ℕ) (k : ℕ) (_ : 2 * 2 ^ k ≤ n), True",
+      "GcdOmegaGraphChromaticNumber.chromaticNumber_lower": "∃ (n : ℕ) (k : ℕ) (_ : 1 ≤ n), True",
+      "GcdOmegaGraphChromaticNumber.plateau_scaling": "∃ (q : ℕ) (K : ℕ) (_ : Nat.Prime q) (_ : 2 ^ K * q ≤ 3 ^ K) (_ : (SimpleGraph.induce {x : Fin (2 ^ K * q - 1) | ∃ (y : Fin (2 ^ K * q - 1)), (GcdOmegaGraphChromaticNumber.graph (2 ^ K * q - 1) K).Adj x y} (GcdOmegaGraphChromaticNumber.graph (2 ^ K * q - 1) K)).Colorable ((q - 1).primeCounting + 1)) (n : ℕ) (k : ℕ) (_ : 1 ≤ n) (_ : n < 2 ^ k * q), True"
+    },
+    "witnesses": {
+      "GcdOmegaGraphChromaticNumber.chromaticNumber_eq": [
+        "GcdOmegaGraphChromaticNumber.Sanity.chromaticNumber_eq_nonvacuous",
+        "GcdOmegaGraphChromaticNumber.Sanity.chromaticNumber_lower_nonvacuous"
+      ],
+      "GcdOmegaGraphChromaticNumber.chromaticNumber_lower": [
+        "GcdOmegaGraphChromaticNumber.Sanity.chromaticNumber_eq_nonvacuous",
+        "GcdOmegaGraphChromaticNumber.Sanity.chromaticNumber_lower_nonvacuous"
+      ],
+      "GcdOmegaGraphChromaticNumber.coprimeColour_proper": [
+        "GcdOmegaGraphChromaticNumber.Sanity.coprimeColour_proper_nonvacuous"
+      ],
+      "GcdOmegaGraphChromaticNumber.plateau_scaling": [
+        "GcdOmegaGraphChromaticNumber.Sanity.plateau_scaling_nonvacuous"
+      ],
+      "GcdOmegaGraphChromaticNumber.scaled_clique": [
+        "GcdOmegaGraphChromaticNumber.Sanity.scaled_clique_nonvacuous"
+      ],
+      "GcdOmegaGraphChromaticNumber.small_ratio": [
+        "GcdOmegaGraphChromaticNumber.Sanity.small_ratio_nonvacuous"
+      ]
+    },
+    "surface": [
+      "GcdOmegaGraphChromaticNumber.graph",
+      "GcdOmegaGraphChromaticNumber.coprimeColour",
+      "GcdOmegaGraphChromaticNumber.scaledClique"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "GcdOmegaGraphChromaticNumber.chromaticNumber_eq",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "GcdOmegaGraphChromaticNumber.chromaticNumber_lower",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "GcdOmegaGraphChromaticNumber.plateau_scaling",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "GcdOmegaGraphChromaticNumber.scaledClique",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "GcdOmegaGraphChromaticNumber.scaled_clique",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "GcdOmegaGraphChromaticNumber.small_ratio",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GcdOmegaGraphChromaticNumber.graph",
+          "GcdOmegaGraphChromaticNumber.Sanity.no_loop._proof_1"
+        ],
+        "name": "GcdOmegaGraphChromaticNumber.Sanity.no_loop",
+        "statement": "¬(GcdOmegaGraphChromaticNumber.graph 1 0).Adj ⟨0, GcdOmegaGraphChromaticNumber.Sanity.no_loop._proof_1⟩ ⟨0, GcdOmegaGraphChromaticNumber.Sanity.no_loop._proof_1⟩"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "GcdOmegaGraphChromaticNumber.Sanity.coprimeColour_proper_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GcdOmegaGraphChromaticNumber.coprimeColour"
+        ],
+        "name": "GcdOmegaGraphChromaticNumber.Sanity.coprimeColour_values",
+        "statement": "GcdOmegaGraphChromaticNumber.coprimeColour 1 = 0 ∧ GcdOmegaGraphChromaticNumber.coprimeColour 2 = 1 ∧ GcdOmegaGraphChromaticNumber.coprimeColour 9 = 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "GcdOmegaGraphChromaticNumber.Sanity.chromaticNumber_lower_nonvacuous",
+        "statement": "∃ (n : ℕ) (_k : ℕ) (_ : 1 ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GcdOmegaGraphChromaticNumber.graph",
+          "GcdOmegaGraphChromaticNumber.Sanity.repeated_factor_edge._proof_1",
+          "GcdOmegaGraphChromaticNumber.Sanity.repeated_factor_edge._proof_2"
+        ],
+        "name": "GcdOmegaGraphChromaticNumber.Sanity.repeated_factor_not_one",
+        "statement": "¬(GcdOmegaGraphChromaticNumber.graph 8 1).Adj ⟨3, GcdOmegaGraphChromaticNumber.Sanity.repeated_factor_edge._proof_1⟩ ⟨7, GcdOmegaGraphChromaticNumber.Sanity.repeated_factor_edge._proof_2⟩"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "GcdOmegaGraphChromaticNumber.Sanity.small_ratio_nonvacuous",
+        "statement": "∃ (n : ℕ) (k : ℕ) (_ : 1 ≤ n) (_ : n < 2 * 2 ^ k), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "GcdOmegaGraphChromaticNumber.Sanity.chromaticNumber_eq_nonvacuous",
+        "statement": "∃ (n : ℕ) (_k : ℕ) (_ : 1 ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GcdOmegaGraphChromaticNumber.graph",
+          "GcdOmegaGraphChromaticNumber.Sanity.coprime_edge._proof_1",
+          "GcdOmegaGraphChromaticNumber.Sanity.coprime_edge._proof_2"
+        ],
+        "name": "GcdOmegaGraphChromaticNumber.Sanity.coprime_edge",
+        "statement": "(GcdOmegaGraphChromaticNumber.graph 3 0).Adj ⟨1, GcdOmegaGraphChromaticNumber.Sanity.coprime_edge._proof_1⟩ ⟨2, GcdOmegaGraphChromaticNumber.Sanity.coprime_edge._proof_2⟩"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GcdOmegaGraphChromaticNumber.coprimeColour"
+        ],
+        "name": "GcdOmegaGraphChromaticNumber.coprimeColour.eq_1",
+        "statement": "∀ (x : ℕ), GcdOmegaGraphChromaticNumber.coprimeColour x = if x = 1 then 0 else x.minFac.primeCounting"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GcdOmegaGraphChromaticNumber.graph",
+          "GcdOmegaGraphChromaticNumber.Sanity.repeated_factor_edge._proof_1",
+          "GcdOmegaGraphChromaticNumber.Sanity.repeated_factor_edge._proof_2"
+        ],
+        "name": "GcdOmegaGraphChromaticNumber.Sanity.repeated_factor_edge",
+        "statement": "(GcdOmegaGraphChromaticNumber.graph 8 2).Adj ⟨3, GcdOmegaGraphChromaticNumber.Sanity.repeated_factor_edge._proof_1⟩ ⟨7, GcdOmegaGraphChromaticNumber.Sanity.repeated_factor_edge._proof_2⟩"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GcdOmegaGraphChromaticNumber.graph"
+        ],
+        "name": "GcdOmegaGraphChromaticNumber.Sanity.plateau_scaling_nonvacuous",
+        "statement": "∃ (q : ℕ) (K : ℕ) (_ : Nat.Prime q) (_ : 2 ^ K * q ≤ 3 ^ K) (_ : (SimpleGraph.induce {x : Fin (2 ^ K * q - 1) | ∃ (y : Fin (2 ^ K * q - 1)), (GcdOmegaGraphChromaticNumber.graph (2 ^ K * q - 1) K).Adj x y} (GcdOmegaGraphChromaticNumber.graph (2 ^ K * q - 1) K)).Colorable ((q - 1).primeCounting + 1)) (n : ℕ) (k : ℕ) (_ : 1 ≤ n) (_ : n < 2 ^ k * q), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GcdOmegaGraphChromaticNumber.coprimeColour"
+        ],
+        "name": "GcdOmegaGraphChromaticNumber.Sanity.coprimeColour_neg",
+        "statement": "GcdOmegaGraphChromaticNumber.coprimeColour 9 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GcdOmegaGraphChromaticNumber.scaledClique"
+        ],
+        "name": "GcdOmegaGraphChromaticNumber.Sanity.clique_inclusive_prime_endpoint",
+        "statement": "(GcdOmegaGraphChromaticNumber.scaledClique 6 1).card = (6 / 2 ^ 1).primeCounting + 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "GcdOmegaGraphChromaticNumber.scaledClique",
+          "GcdOmegaGraphChromaticNumber.Sanity.repeated_factor_edge._proof_2"
+        ],
+        "name": "GcdOmegaGraphChromaticNumber.Sanity.composite_not_in_scaledClique",
+        "statement": "⟨7, GcdOmegaGraphChromaticNumber.Sanity.repeated_factor_edge._proof_2⟩ ∉ GcdOmegaGraphChromaticNumber.scaledClique 8 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GcdOmegaGraphChromaticNumber.graph",
+          "GcdOmegaGraphChromaticNumber.Sanity.repeated_factor_edge._proof_1",
+          "GcdOmegaGraphChromaticNumber.Sanity.repeated_factor_edge._proof_2",
+          "GcdOmegaGraphChromaticNumber.Sanity.distinctFactorMutantAdj"
+        ],
+        "name": "GcdOmegaGraphChromaticNumber.Sanity.mutant_omega_vs_distinct_rejected",
+        "statement": "(GcdOmegaGraphChromaticNumber.graph 8 2).Adj ⟨3, GcdOmegaGraphChromaticNumber.Sanity.repeated_factor_edge._proof_1⟩ ⟨7, GcdOmegaGraphChromaticNumber.Sanity.repeated_factor_edge._proof_2⟩ ∧ ¬GcdOmegaGraphChromaticNumber.Sanity.distinctFactorMutantAdj ⟨3, GcdOmegaGraphChromaticNumber.Sanity.repeated_factor_edge._proof_1⟩ ⟨7, GcdOmegaGraphChromaticNumber.Sanity.repeated_factor_edge._proof_2⟩"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "GcdOmegaGraphChromaticNumber.scaledClique"
+        ],
+        "name": "GcdOmegaGraphChromaticNumber.Sanity.clique_at_eight",
+        "statement": "(GcdOmegaGraphChromaticNumber.scaledClique 8 1).card = 3"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "GcdOmegaGraphChromaticNumber.Sanity.scaled_clique_nonvacuous",
+        "statement": "∃ (n : ℕ) (k : ℕ) (_ : 2 * 2 ^ k ≤ n), True"
+      }
+    ],
+    "bridges": [],
+    "packet_sha256": "a83e5858ebab23bbf7db561f5be597634bd55a677d6eaf0722a36f32e1ba7eff"
+  },
+  "target": "GcdOmegaGraphChromaticNumber",
+  "spec_file": "Challenge.lean",
+  "blind_spec_file": null,
+  "sanity_file": "GcdOmegaGraphChromaticNumber/Sanity.lean",
+  "source_doc": "/Users/tyler/repos/mathdisc/.wts/paper-gcd-omega-graph-chromatic-number-d1/findings/gcd-omega-graph-chromatic-number/theoretician/report.md",
+  "source_files": 19,
+  "sources_sha256": "1f48c4b282f9430aafe3f03a21deaae039d50aa68112c1532fd3a7ed95818c22",
+  "per_file_sha256": {
+    "GcdOmegaGraphChromaticNumber.lean": "f8cdecb9913a824a99e05883c94cf4cd4a56a071171bbe03a7c4cbb308fedc68",
+    "GcdOmegaGraphChromaticNumber/AnalyticTail.lean": "76a494e3b8740409651c7fcc6846d83813b2950a5426fc44cd784086e20483a7",
+    "GcdOmegaGraphChromaticNumber/AnalyticTailCerts.lean": "5d60d63258409bd048a0342190ecd8bd12d4555261162676c6ae3dbdbf2b0671",
+    "GcdOmegaGraphChromaticNumber/Basic.lean": "93e0056955f3cf506f3bf196edad995108472c386d378df92c9e02066931930d",
+    "GcdOmegaGraphChromaticNumber/Chebyshev.lean": "b141eaec9a842dc8504badd5a55331f2c2c02faea008721bebcbdda93b936b00",
+    "GcdOmegaGraphChromaticNumber/ChebyshevCore.lean": "ae65ab4a6abb5e928532362fb9e4d19faeadfe99b7a47061542ae327524503c7",
+    "GcdOmegaGraphChromaticNumber/Elementary.lean": "41a4e1e46cfe2ae7583184d46ec8f26afa5ba11de5ea357cd92c426eef469688",
+    "GcdOmegaGraphChromaticNumber/FourClass.lean": "3423aad838bc2a90d6b05589825e677a7d5c7f3d41183d101daa23fd728833e4",
+    "GcdOmegaGraphChromaticNumber/Graph.lean": "44c5fdc630767de71f6879107b26c8b1446c15e865d9680cfe25bfac8a0574ac",
+    "GcdOmegaGraphChromaticNumber/HistCerts.lean": "260681f9f8156fc9b6f13117f28d4f4e08eba8f115650ff1354e48999195bbc6",
+    "GcdOmegaGraphChromaticNumber/HistCheck.lean": "93c60382cd22090c204a27306c11d45b5f56655e140964c0186eb2831b0bbfbc",
+    "GcdOmegaGraphChromaticNumber/NestedCerts.lean": "2ba157c4e627576f199240a380fdd4b82d5c80bbd9d91568bdeb713464370de9",
+    "GcdOmegaGraphChromaticNumber/NestedCheck.lean": "a997921514930604673e289e0c3a5fa9beaa14d9153214b62b45f180b2ab2549",
+    "GcdOmegaGraphChromaticNumber/PlateauCerts.lean": "734216391ad4e0df23e8948159aa8e647cf58d28771aa98b502501f646c43752",
+    "GcdOmegaGraphChromaticNumber/Plateaus.lean": "00b17faafcf9f7067488f79990049202497844675ab17b768784e988c1d2073d",
+    "GcdOmegaGraphChromaticNumber/PrimeSieve.lean": "d1a511b649e83060c0c695a38bad8c88dc07d986922609c250d01c8da1095931",
+    "GcdOmegaGraphChromaticNumber/PrimeSieveData.lean": "3346eacef8c643a3a9754c078b1011633faaf79b68fcbab61ae5d2acd34301ff",
+    "GcdOmegaGraphChromaticNumber/Sanity.lean": "f54a86c2403bbe1126bf12172deeab75f42d51363a8009cab04a2563e917a224",
+    "GcdOmegaGraphChromaticNumber/Verify.lean": "d359e95cd84acb73c6f5eaa4378cbfce1c7b6e1d4501a77a4b22d87dd1e17980"
+  },
+  "per_file_code_signatures": {
+    "GcdOmegaGraphChromaticNumber.lean": {
+      "code_sha256": "e55478346da8e620503b186310da9a30a38ddd2e47a247c7bb5bbb391fbab24b",
+      "code_lines": 2,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GcdOmegaGraphChromaticNumber/AnalyticTail.lean": {
+      "code_sha256": "b1247b33141ccd428fb37d03848e228430f9f2f96835d3add9d3dcfda9c6270c",
+      "code_lines": 1705,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          320,
+          false,
+          "mod_doc"
+        ],
+        [
+          320,
+          false,
+          "decl_doc"
+        ],
+        [
+          340,
+          false,
+          "decl_doc"
+        ],
+        [
+          348,
+          false,
+          "decl_doc"
+        ],
+        [
+          409,
+          false,
+          "decl_doc"
+        ],
+        [
+          495,
+          false,
+          "decl_doc"
+        ],
+        [
+          627,
+          false,
+          "decl_doc"
+        ],
+        [
+          644,
+          false,
+          "decl_doc"
+        ],
+        [
+          720,
+          false,
+          "decl_doc"
+        ],
+        [
+          920,
+          false,
+          "mod_doc"
+        ],
+        [
+          960,
+          false,
+          "decl_doc"
+        ],
+        [
+          1156,
+          false,
+          "mod_doc"
+        ],
+        [
+          1416,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GcdOmegaGraphChromaticNumber/AnalyticTailCerts.lean": {
+      "code_sha256": "6e9d431288d374415f0a38262f782976973302a91bde8d0af241dc73bfb1a231",
+      "code_lines": 815,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          203,
+          false,
+          "mod_doc"
+        ],
+        [
+          290,
+          false,
+          "decl_doc"
+        ],
+        [
+          335,
+          false,
+          "mod_doc"
+        ],
+        [
+          335,
+          false,
+          "decl_doc"
+        ],
+        [
+          344,
+          false,
+          "decl_doc"
+        ],
+        [
+          502,
+          false,
+          "decl_doc"
+        ],
+        [
+          714,
+          false,
+          "mod_doc"
+        ],
+        [
+          738,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GcdOmegaGraphChromaticNumber/Basic.lean": {
+      "code_sha256": "27cdd605786d2be5c992200a9c5e7573d9dc50fd07479382f2e74e4c524df46f",
+      "code_lines": 32,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GcdOmegaGraphChromaticNumber/Chebyshev.lean": {
+      "code_sha256": "19f4b0a4788ba161ff51b47176349a87f2444dce659c5ca75ff99ff322756aaa",
+      "code_lines": 702,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "mod_doc"
+        ],
+        [
+          234,
+          false,
+          "mod_doc"
+        ],
+        [
+          234,
+          false,
+          "decl_doc"
+        ],
+        [
+          274,
+          false,
+          "decl_doc"
+        ],
+        [
+          482,
+          false,
+          "decl_doc"
+        ],
+        [
+          591,
+          false,
+          "mod_doc"
+        ],
+        [
+          607,
+          false,
+          "decl_doc"
+        ],
+        [
+          624,
+          false,
+          "decl_doc"
+        ],
+        [
+          639,
+          false,
+          "decl_doc"
+        ],
+        [
+          656,
+          false,
+          "decl_doc"
+        ],
+        [
+          671,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GcdOmegaGraphChromaticNumber/ChebyshevCore.lean": {
+      "code_sha256": "276fa901d28891669c83e1fdff2d1f35360a62bb784d79ed7ca2bb8115296d0f",
+      "code_lines": 983,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "mod_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          217,
+          false,
+          "mod_doc"
+        ],
+        [
+          217,
+          false,
+          "decl_doc"
+        ],
+        [
+          279,
+          false,
+          "decl_doc"
+        ],
+        [
+          296,
+          false,
+          "decl_doc"
+        ],
+        [
+          337,
+          false,
+          "decl_doc"
+        ],
+        [
+          373,
+          false,
+          "decl_doc"
+        ],
+        [
+          450,
+          false,
+          "mod_doc"
+        ],
+        [
+          513,
+          false,
+          "decl_doc"
+        ],
+        [
+          560,
+          false,
+          "decl_doc"
+        ],
+        [
+          598,
+          false,
+          "decl_doc"
+        ],
+        [
+          607,
+          false,
+          "decl_doc"
+        ],
+        [
+          705,
+          false,
+          "mod_doc"
+        ],
+        [
+          705,
+          false,
+          "decl_doc"
+        ],
+        [
+          858,
+          false,
+          "decl_doc"
+        ],
+        [
+          874,
+          false,
+          "mod_doc"
+        ],
+        [
+          874,
+          false,
+          "decl_doc"
+        ],
+        [
+          924,
+          false,
+          "decl_doc"
+        ],
+        [
+          929,
+          false,
+          "decl_doc"
+        ],
+        [
+          973,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GcdOmegaGraphChromaticNumber/Elementary.lean": {
+      "code_sha256": "539ceb2b897c0b98ed4774fd6034cb16264abd92312b3cbca82e3f37b12af4b6",
+      "code_lines": 431,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          76,
+          false,
+          "mod_doc"
+        ],
+        [
+          114,
+          false,
+          "mod_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          256,
+          false,
+          "decl_doc"
+        ],
+        [
+          264,
+          false,
+          "decl_doc"
+        ],
+        [
+          269,
+          false,
+          "mod_doc"
+        ],
+        [
+          280,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GcdOmegaGraphChromaticNumber/FourClass.lean": {
+      "code_sha256": "d2ee885de190828000788a7230343bf0426df24638b3dbd54ebb85e14b099335",
+      "code_lines": 1158,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "mod_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ],
+        [
+          314,
+          false,
+          "mod_doc"
+        ],
+        [
+          314,
+          false,
+          "decl_doc"
+        ],
+        [
+          379,
+          false,
+          "mod_doc"
+        ],
+        [
+          379,
+          false,
+          "decl_doc"
+        ],
+        [
+          380,
+          false,
+          "decl_doc"
+        ],
+        [
+          381,
+          false,
+          "decl_doc"
+        ],
+        [
+          457,
+          false,
+          "decl_doc"
+        ],
+        [
+          610,
+          false,
+          "decl_doc"
+        ],
+        [
+          651,
+          false,
+          "decl_doc"
+        ],
+        [
+          660,
+          false,
+          "decl_doc"
+        ],
+        [
+          674,
+          false,
+          "mod_doc"
+        ],
+        [
+          674,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GcdOmegaGraphChromaticNumber/Graph.lean": {
+      "code_sha256": "f7d68df8701494bd8d6d88a559444e3d1666b29468bc7e310b2154f869e063a5",
+      "code_lines": 17,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GcdOmegaGraphChromaticNumber/HistCerts.lean": {
+      "code_sha256": "669a926cd9b869247ab6917075ca7c06064e3766000c95485bfd45bd1f9c1d0d",
+      "code_lines": 33,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GcdOmegaGraphChromaticNumber/HistCheck.lean": {
+      "code_sha256": "aec9875e33f7f95c5d7486bfb8a46d2e7e259a1864cb4c98f619b73f29830d90",
+      "code_lines": 2330,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "mod_doc"
+        ],
+        [
+          303,
+          false,
+          "mod_doc"
+        ],
+        [
+          303,
+          false,
+          "decl_doc"
+        ],
+        [
+          354,
+          false,
+          "decl_doc"
+        ],
+        [
+          422,
+          false,
+          "decl_doc"
+        ],
+        [
+          433,
+          false,
+          "decl_doc"
+        ],
+        [
+          451,
+          false,
+          "decl_doc"
+        ],
+        [
+          456,
+          false,
+          "mod_doc"
+        ],
+        [
+          561,
+          false,
+          "decl_doc"
+        ],
+        [
+          647,
+          false,
+          "decl_doc"
+        ],
+        [
+          701,
+          false,
+          "decl_doc"
+        ],
+        [
+          705,
+          false,
+          "decl_doc"
+        ],
+        [
+          894,
+          false,
+          "decl_doc"
+        ],
+        [
+          1206,
+          false,
+          "decl_doc"
+        ],
+        [
+          1596,
+          false,
+          "mod_doc"
+        ],
+        [
+          1596,
+          false,
+          "decl_doc"
+        ],
+        [
+          1657,
+          false,
+          "decl_doc"
+        ],
+        [
+          1811,
+          false,
+          "decl_doc"
+        ],
+        [
+          1893,
+          false,
+          "decl_doc"
+        ],
+        [
+          1936,
+          false,
+          "decl_doc"
+        ],
+        [
+          2070,
+          false,
+          "decl_doc"
+        ],
+        [
+          2087,
+          false,
+          "decl_doc"
+        ],
+        [
+          2097,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GcdOmegaGraphChromaticNumber/NestedCerts.lean": {
+      "code_sha256": "0f91583bd8dc827ed4f2ecb534a2cf22a255eebcb5de63357fc80746ec83e59e",
+      "code_lines": 73,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GcdOmegaGraphChromaticNumber/NestedCheck.lean": {
+      "code_sha256": "56e5aa45afdcacb5b5091fb2fb025ed40f2a082d471360a2e64e01a949a35d77",
+      "code_lines": 1053,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "mod_doc"
+        ],
+        [
+          113,
+          false,
+          "mod_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ],
+        [
+          368,
+          false,
+          "mod_doc"
+        ],
+        [
+          368,
+          false,
+          "decl_doc"
+        ],
+        [
+          485,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GcdOmegaGraphChromaticNumber/PlateauCerts.lean": {
+      "code_sha256": "80e2cf0a1cbc14dcc7eeb395af64a83d7744a4cbd2c08cc327a1466d72b08c57",
+      "code_lines": 238,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GcdOmegaGraphChromaticNumber/Plateaus.lean": {
+      "code_sha256": "be6485c67a281dfd9c11616384b5cdcd030d4159f11f6d17d42375fa35362081",
+      "code_lines": 600,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "mod_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          179,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "mod_doc"
+        ],
+        [
+          340,
+          false,
+          "decl_doc"
+        ],
+        [
+          445,
+          false,
+          "mod_doc"
+        ],
+        [
+          475,
+          false,
+          "decl_doc"
+        ],
+        [
+          484,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GcdOmegaGraphChromaticNumber/PrimeSieve.lean": {
+      "code_sha256": "386cb6ece43a5db58fd7314b738b8ab72e611cae5f40ef76486a53a05f964381",
+      "code_lines": 837,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "mod_doc"
+        ],
+        [
+          129,
+          false,
+          "mod_doc"
+        ],
+        [
+          223,
+          false,
+          "decl_doc"
+        ],
+        [
+          288,
+          false,
+          "mod_doc"
+        ],
+        [
+          684,
+          false,
+          "decl_doc"
+        ],
+        [
+          686,
+          false,
+          "mod_doc"
+        ],
+        [
+          691,
+          false,
+          "decl_doc"
+        ],
+        [
+          693,
+          false,
+          "decl_doc"
+        ],
+        [
+          754,
+          false,
+          "decl_doc"
+        ],
+        [
+          791,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GcdOmegaGraphChromaticNumber/PrimeSieveData.lean": {
+      "code_sha256": "91fa3e5f8bab7602cc2e93bb53a56504029e7d05b53496243dd533c761d37ae3",
+      "code_lines": 661,
+      "doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GcdOmegaGraphChromaticNumber/Sanity.lean": {
+      "code_sha256": "5bd5ab6665cd4ba7a3bf213b0c25f5171c3d941a834ed5873706b28f12798cc5",
+      "code_lines": 77,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "GcdOmegaGraphChromaticNumber/Verify.lean": {
+      "code_sha256": "00096cf8bc67fae0dcddf560a439b61dc20bfb5916522c1f0a3e770bf39ae996",
+      "code_lines": 8,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "6067576e829f716e64b61f0d7230a1b765a39a183c5d0153b394e038bc601f51",
+    "lakefile.toml": "73e6d0e6003f26a191166caf27cfb20d1d31aca2533fca261088afd4fe8a6720"
+  },
+  "allow_native_decide": false,
+  "fidelity_mode": false,
+  "audit": null,
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "GcdOmegaGraphChromaticNumber.Sanity.repeated_factor_edge",
+      "GcdOmegaGraphChromaticNumber.Sanity.repeated_factor_not_one",
+      "GcdOmegaGraphChromaticNumber.Sanity.coprime_edge",
+      "GcdOmegaGraphChromaticNumber.Sanity.no_loop",
+      "GcdOmegaGraphChromaticNumber.Sanity.clique_at_eight",
+      "GcdOmegaGraphChromaticNumber.Sanity.clique_inclusive_prime_endpoint",
+      "GcdOmegaGraphChromaticNumber.Sanity.composite_not_in_scaledClique",
+      "GcdOmegaGraphChromaticNumber.Sanity.coprimeColour_values",
+      "GcdOmegaGraphChromaticNumber.Sanity.coprimeColour_neg",
+      "GcdOmegaGraphChromaticNumber.Sanity.mutant_omega_vs_distinct_rejected",
+      "GcdOmegaGraphChromaticNumber.Sanity.chromaticNumber_eq_nonvacuous",
+      "GcdOmegaGraphChromaticNumber.Sanity.coprimeColour_proper_nonvacuous",
+      "GcdOmegaGraphChromaticNumber.Sanity.small_ratio_nonvacuous",
+      "GcdOmegaGraphChromaticNumber.Sanity.scaled_clique_nonvacuous",
+      "GcdOmegaGraphChromaticNumber.Sanity.chromaticNumber_lower_nonvacuous",
+      "GcdOmegaGraphChromaticNumber.Sanity.plateau_scaling_nonvacuous"
+    ],
+    "nonvacuous_witnesses": 6,
+    "positive_tests": 6,
+    "negative_tests": 4,
+    "errors": []
+  },
+  "blind_spec": null
+}

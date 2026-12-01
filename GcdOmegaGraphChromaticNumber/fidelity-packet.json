@@ -1,0 +1,128 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "GcdOmegaGraphChromaticNumber.coprimeColour",
+      "type": "ℕ → ℕ",
+      "value": "fun (x : ℕ) => if x = 1 then 0 else x.minFac.primeCounting"
+    },
+    {
+      "equations": [
+        {
+          "name": "GcdOmegaGraphChromaticNumber.graph.eq_1",
+          "statement": "∀ (n k : ℕ), GcdOmegaGraphChromaticNumber.graph n k = { Adj := fun (x y : Fin n) => x ≠ y ∧ (((↑x : ℕ) + 1).gcd ((↑y : ℕ) + 1)).primeFactorsList.length = k, symm := ⋯, loopless := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "GcdOmegaGraphChromaticNumber.graph",
+      "type": "(n : ℕ) → ℕ → SimpleGraph (Fin n)",
+      "value": "fun (n k : ℕ) =>\n  { Adj := fun (x y : Fin n) => x ≠ y ∧ ((↑x + 1).gcd (↑y + 1)).primeFactorsList.length = k, symm := ⋯, loopless := ⋯ }",
+      "value_typed": "fun (n k : ℕ) =>\n  { Adj := fun (x y : Fin n) => x ≠ y ∧ (((↑x : ℕ) + 1).gcd ((↑y : ℕ) + 1)).primeFactorsList.length = k, symm := ⋯,\n    loopless := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "GcdOmegaGraphChromaticNumber.scaledClique",
+      "type": "(n : ℕ) → ℕ → Finset (Fin n)",
+      "value": "fun (n k : ℕ) => {x : Fin n | ↑x + 1 = 2 ^ k ∨ 2 ^ k ∣ ↑x + 1 ∧ Nat.Prime ((↑x + 1) / 2 ^ k)}",
+      "value_typed": "fun (n k : ℕ) => {x : Fin n | (↑x : ℕ) + 1 = 2 ^ k ∨ 2 ^ k ∣ (↑x : ℕ) + 1 ∧ Nat.Prime (((↑x : ℕ) + 1) / 2 ^ k)}"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "GcdOmegaGraphChromaticNumber.chromaticNumber_eq",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GcdOmegaGraphChromaticNumber.chromaticNumber_lower",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GcdOmegaGraphChromaticNumber.plateau_scaling",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "GcdOmegaGraphChromaticNumber.scaledClique",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GcdOmegaGraphChromaticNumber.scaled_clique",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "GcdOmegaGraphChromaticNumber.small_ratio",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "GcdOmegaGraphChromaticNumber.Spec",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "name": "GcdOmegaGraphChromaticNumber.chromaticNumber_eq",
+      "statement": "∀ (n k : ℕ), 1 ≤ n → (GcdOmegaGraphChromaticNumber.graph n k).chromaticNumber = ↑((n / 2 ^ k).primeCounting + 1)",
+      "statement_sha256": "b34f1a3ec3ca1a208d841024aeac04974f83348720862a12ec532390273b0290",
+      "statement_typed": "∀ (n k : ℕ), 1 ≤ n → (GcdOmegaGraphChromaticNumber.graph n k).chromaticNumber = (↑((n / 2 ^ k).primeCounting + 1) : ℕ∞)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "name": "GcdOmegaGraphChromaticNumber.chromaticNumber_lower",
+      "statement": "∀ (n k : ℕ), 1 ≤ n → ↑((n / 2 ^ k).primeCounting + 1) ≤ (GcdOmegaGraphChromaticNumber.graph n k).chromaticNumber",
+      "statement_sha256": "da12253b22c62e6d1e04ea965f9773f8d5aea9c1aad14d3d87e8f2737a8c999c",
+      "statement_typed": "∀ (n k : ℕ), 1 ≤ n → (↑((n / 2 ^ k).primeCounting + 1) : ℕ∞) ≤ (GcdOmegaGraphChromaticNumber.graph n k).chromaticNumber"
+    },
+    {
+      "name": "GcdOmegaGraphChromaticNumber.coprimeColour_proper",
+      "statement": "∀ (n : ℕ), 1 ≤ n → (∀ (x : Fin n), GcdOmegaGraphChromaticNumber.coprimeColour (↑x + 1) ≤ n.primeCounting) ∧ ∀ (x y : Fin n), (GcdOmegaGraphChromaticNumber.graph n 0).Adj x y → GcdOmegaGraphChromaticNumber.coprimeColour (↑x + 1) ≠ GcdOmegaGraphChromaticNumber.coprimeColour (↑y + 1)",
+      "statement_sha256": "d44be350f4446c3f19b04e7b390660b73e9ac8cbe067047b8795874ad24a14f4",
+      "statement_typed": "∀ (n : ℕ), 1 ≤ n → (∀ (x : Fin n), GcdOmegaGraphChromaticNumber.coprimeColour ((↑x : ℕ) + 1) ≤ n.primeCounting) ∧ ∀ (x y : Fin n), (GcdOmegaGraphChromaticNumber.graph n 0).Adj x y → GcdOmegaGraphChromaticNumber.coprimeColour ((↑x : ℕ) + 1) ≠ GcdOmegaGraphChromaticNumber.coprimeColour ((↑y : ℕ) + 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "name": "GcdOmegaGraphChromaticNumber.plateau_scaling",
+      "statement": "∀ (q K : ℕ), Nat.Prime q → 2 ^ K * q ≤ 3 ^ K → (SimpleGraph.induce {x : Fin (2 ^ K * q - 1) | ∃ (y : Fin (2 ^ K * q - 1)), (GcdOmegaGraphChromaticNumber.graph (2 ^ K * q - 1) K).Adj x y} (GcdOmegaGraphChromaticNumber.graph (2 ^ K * q - 1) K)).Colorable ((q - 1).primeCounting + 1) → ∀ (n k : ℕ), 1 ≤ n → n < 2 ^ k * q → (GcdOmegaGraphChromaticNumber.graph n k).chromaticNumber ≤ ↑((q - 1).primeCounting + 1)",
+      "statement_sha256": "74aaf8843dd23fa6113fd48d5669d43a021daf8cca0e7225427426e2de8a26b0",
+      "statement_typed": "∀ (q K : ℕ), Nat.Prime q → 2 ^ K * q ≤ 3 ^ K → (SimpleGraph.induce {x : Fin (2 ^ K * q - 1) | ∃ (y : Fin (2 ^ K * q - 1)), (GcdOmegaGraphChromaticNumber.graph (2 ^ K * q - 1) K).Adj x y} (GcdOmegaGraphChromaticNumber.graph (2 ^ K * q - 1) K)).Colorable ((q - 1).primeCounting + 1) → ∀ (n k : ℕ), 1 ≤ n → n < 2 ^ k * q → (GcdOmegaGraphChromaticNumber.graph n k).chromaticNumber ≤ (↑((q - 1).primeCounting + 1) : ℕ∞)"
+    },
+    {
+      "name": "GcdOmegaGraphChromaticNumber.scaled_clique",
+      "statement": "∀ (n k : ℕ), 2 * 2 ^ k ≤ n → (GcdOmegaGraphChromaticNumber.graph n k).IsClique ↑(GcdOmegaGraphChromaticNumber.scaledClique n k) ∧ (GcdOmegaGraphChromaticNumber.scaledClique n k).card = (n / 2 ^ k).primeCounting + 1",
+      "statement_sha256": "d9c6db9a0f68ed7dadee92908df6c2f103697d95c0e7a9f751cf9a586f7a4f16",
+      "statement_typed": "∀ (n k : ℕ), 2 * 2 ^ k ≤ n → (GcdOmegaGraphChromaticNumber.graph n k).IsClique (↑(GcdOmegaGraphChromaticNumber.scaledClique n k) : Set (Fin n)) ∧ (GcdOmegaGraphChromaticNumber.scaledClique n k).card = (n / 2 ^ k).primeCounting + 1"
+    },
+    {
+      "name": "GcdOmegaGraphChromaticNumber.small_ratio",
+      "statement": "∀ (n k : ℕ), 1 ≤ n → n < 2 * 2 ^ k → GcdOmegaGraphChromaticNumber.graph n k = ⊥ ∧ (GcdOmegaGraphChromaticNumber.graph n k).chromaticNumber = 1 ∧ (n / 2 ^ k).primeCounting = 0",
+      "statement_sha256": "62cdf1e2aa30cebe8b7c722eed3a516b1c286ad3c59077b83b17fe47911301f1"
+    }
+  ]
+}

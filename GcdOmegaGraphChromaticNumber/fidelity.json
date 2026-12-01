@@ -1,0 +1,167 @@
+{
+  "schema_version": 2,
+  "target": "GcdOmegaGraphChromaticNumber",
+  "pinned_commit": "0bff6423f2fc80d1b318066479762fcef3d5c162",
+  "spec_commit": "5ebb6414f689ca03330a23bb5eced26611ddcb4e",
+  "sources_sha256": "1f48c4b282f9430aafe3f03a21deaae039d50aa68112c1532fd3a7ed95818c22",
+  "packet_sha256": "04050adf3b34b6c598e208b7478354ccbc52286b07a565d6c426a33f9e92635e",
+  "first_reading_sha256": "530ad11e65e5e2ae2cd6ad2538943b62958476c412704f9acf705fe8b5f72a0c",
+  "spec_author": {
+    "model": "codex",
+    "family": "openai"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor-blind",
+      "model": "gemini-4-neon-xhigh",
+      "family": "google",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "first_reading_sha256": "530ad11e65e5e2ae2cd6ad2538943b62958476c412704f9acf705fe8b5f72a0c"
+    }
+  ],
+  "scope": "Exact pure-kernel Lean 4 formalization (0 sorry, 0 native_decide, 0 external hypotheses, strictly standard Lean axioms {propext, Classical.choice, Quot.sound}) of all 6 frozen target statements in GcdOmegaGraphChromaticNumber.Spec: Main claim C (chromaticNumber_eq), C0 (coprimeColour_proper), C1 (small_ratio), C2 clique half (scaled_clique), C2 lower-bound half (chromaticNumber_lower), and C3 (plateau_scaling). Sub-claims C4-C9 of claims.md are internal proof-route steps of the D1 written proof (proof.md §§3-9, invoking Z/C/L/H, (4.1)/(4.2), NC, HC, pins P1-P5, and Rosser-Schoenfeld RS1/RS2) rather than standalone Spec theorems; their mathematical role (establishing the upper bound of C for all n >= 1, k >= 0) is completely subsumed and replaced unconditionally inside Lean by the 5-regime pure-kernel proof of chromaticNumber_eq (46 plateaus for R < 211, 18 nested checks on [211, 8192], 2 histogram DP certificates on [8192, 2^48], elementary Chebyshev 1852 30-identity prime bounds proved from scratch in ChebyshevCore.lean and Chebyshev.lean with zero external hypotheses, and the zero-integral finite-Rankin analytic tail on [2^48, infty)).",
+  "external_hypotheses": [],
+  "claims": [
+    {
+      "claim_id": "C",
+      "is_main": true,
+      "informal_statement": "For every integer $n\\ge1$ and every integer $k\\ge0$, $$\\chi(G(n,k))=\\pi(\\lfloor n/2^k\\rfloor)+1 .$$",
+      "lean_theorem": "GcdOmegaGraphChromaticNumber.chromaticNumber_eq",
+      "blind_theorem": "GcdOmegaBlind.chromaticNumber_gcdOmegaGraph",
+      "equiv_bridge": "GcdOmegaGraphChromaticNumber.equiv_chromaticNumber_eq",
+      "lean_statement_sha256": "b34f1a3ec3ca1a208d841024aeac04974f83348720862a12ec532390273b0290",
+      "nonvacuous_witness": "GcdOmegaGraphChromaticNumber.Sanity.chromaticNumber_eq_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Unrestricted quantifiers over n >= 1 and k >= 0; exact Nat floor division n / 2^k; inclusive Nat.primeCounting; exact ENat cast asserting both finiteness and equality. Proved unconditionally with 0 external hypotheses."
+    },
+    {
+      "claim_id": "C0",
+      "is_main": false,
+      "informal_statement": "($k=0$.) The colouring $1\\mapsto0$, $x\\ge2\\mapsto\\pi(\\operatorname{lpf}(x))$ is a proper colouring of $G(n,0)$ with colours in $\\{0,\\dots,\\pi(n)\\}$.",
+      "lean_theorem": "GcdOmegaGraphChromaticNumber.coprimeColour_proper",
+      "blind_theorem": "GcdOmegaBlind.lpfColoring_proper",
+      "equiv_bridge": "GcdOmegaGraphChromaticNumber.equiv_coprimeColour_proper",
+      "lean_statement_sha256": "d44be350f4446c3f19b04e7b390660b73e9ac8cbe067047b8795874ad24a14f4",
+      "nonvacuous_witness": "GcdOmegaGraphChromaticNumber.Sanity.coprimeColour_proper_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact palette bound {0, ..., pi(n)} and properness on G(n, 0) for all n >= 1 via shifted vertices x.val + 1 >= 1 (so off-domain coprimeColour 0 is never evaluated). The second sentence of C0 in claims.md is an expository cross-reference to proof.md §4."
+    },
+    {
+      "claim_id": "C1",
+      "is_main": false,
+      "informal_statement": "If $R<2$ then $G(n,k)$ has no edges, so $\\chi=1=\\pi(\\lfloor R\\rfloor)+1$.",
+      "lean_theorem": "GcdOmegaGraphChromaticNumber.small_ratio",
+      "blind_theorem": "GcdOmegaBlind.subcritical_edgeless",
+      "equiv_bridge": "GcdOmegaGraphChromaticNumber.equiv_small_ratio",
+      "lean_statement_sha256": "62cdf1e2aa30cebe8b7c722eed3a516b1c286ad3c59077b83b17fe47911301f1",
+      "nonvacuous_witness": "GcdOmegaGraphChromaticNumber.Sanity.small_ratio_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "n < 2 * 2^k is exact for rational R = n / 2^k < 2; 1 <= n ensures nonempty vertex set; establishes graph n k = bot, chromaticNumber = 1, and primeCounting (n / 2^k) = 0."
+    },
+    {
+      "claim_id": "C2a",
+      "is_main": false,
+      "informal_statement": "If $R\\ge2$, the set $\\{2^k\\}\\cup\\{2^kp: p\\text{ prime},\\,p\\le R\\}$ is a clique of size $\\pi(\\lfloor R\\rfloor)+1$.",
+      "lean_theorem": "GcdOmegaGraphChromaticNumber.scaled_clique",
+      "blind_theorem": "GcdOmegaBlind.baseClique_isNClique",
+      "equiv_bridge": "GcdOmegaGraphChromaticNumber.equiv_scaled_clique",
+      "lean_statement_sha256": "d9c6db9a0f68ed7dadee92908df6c2f103697d95c0e7a9f751cf9a586f7a4f16",
+      "nonvacuous_witness": "GcdOmegaGraphChromaticNumber.Sanity.scaled_clique_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Clique half of C2. 2 * 2^k <= n is exact for R >= 2 and implies n >= 2 >= 1; scaledClique n k matches {2^k} U {2^k * p : p prime, p <= R} inside {1, ..., n} without clipping; establishes IsClique and card = pi(floor(n / 2^k)) + 1."
+    },
+    {
+      "claim_id": "C2b",
+      "is_main": false,
+      "informal_statement": "Hence $\\chi\\ge\\pi(\\lfloor R\\rfloor)+1$ for all $n,k$.",
+      "lean_theorem": "GcdOmegaGraphChromaticNumber.chromaticNumber_lower",
+      "blind_theorem": "GcdOmegaBlind.chromaticNumber_ge_primeCounting_succ",
+      "equiv_bridge": "GcdOmegaGraphChromaticNumber.equiv_chromaticNumber_lower",
+      "lean_statement_sha256": "da12253b22c62e6d1e04ea965f9773f8d5aea9c1aad14d3d87e8f2737a8c999c",
+      "nonvacuous_witness": "GcdOmegaGraphChromaticNumber.Sanity.chromaticNumber_lower_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Lower-bound half of C2, holding for all n >= 1 and k >= 0 (combining both R >= 2 and R < 2)."
+    },
+    {
+      "claim_id": "C3",
+      "is_main": false,
+      "informal_statement": "(Scaling.) Let $q$ be a prime and $K\\ge0$ with $3^K\\ge2^Kq$. If the nonisolated vertices of $G(2^Kq-1,K)$ have a proper colouring with colours in $\\{0,\\dots,\\pi(q-1)\\}$, then $\\chi(G(n,k))\\le\\pi(q-1)+1$ for every $n\\ge1$, $k\\ge0$ with $n<2^kq$.",
+      "lean_theorem": "GcdOmegaGraphChromaticNumber.plateau_scaling",
+      "blind_theorem": "GcdOmegaBlind.scaling_chromaticNumber_le",
+      "equiv_bridge": "GcdOmegaGraphChromaticNumber.equiv_plateau_scaling",
+      "lean_statement_sha256": "74aaf8843dd23fa6113fd48d5669d43a021daf8cca0e7225427426e2de8a26b0",
+      "nonvacuous_witness": "GcdOmegaGraphChromaticNumber.Sanity.plateau_scaling_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to C3. q.Prime forces q >= 2 and 2^K * q >= 2, preventing Nat underflow in both q - 1 and 2^K * q - 1; induced subgraph on {x | exists y, Adj x y} matches nonisolated vertices; Colorable (pi(q-1)+1) matches palette {0, ..., pi(q-1)}; universally quantified over all n >= 1, k >= 0 with n < 2^k * q."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "division_operator",
+      "declaration": "GcdOmegaGraphChromaticNumber.chromaticNumber_eq",
+      "justification": "Nat division `n / 2 ^ k` intentionally computes floor(n / 2^k) as required by claims.md (`pi(floor(n / 2^k)) + 1`); denominator 2^k >= 1 is strictly positive for all k : Nat, so division by zero cannot occur."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "GcdOmegaGraphChromaticNumber.chromaticNumber_lower",
+      "justification": "Nat division `n / 2 ^ k` intentionally computes floor(n / 2^k) = floor(R) matching claims.md C2; denominator 2^k >= 1 is strictly positive for all k : Nat."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "GcdOmegaGraphChromaticNumber.plateau_scaling",
+      "justification": "Both Nat subtractions (`2 ^ K * q - 1` and `q - 1`) are guarded by `prime : q.Prime`, which implies q >= 2 and (since 2^K >= 1) 2^K * q >= 2 (indeed >= 8 under 2^K * q <= 3^K), so neither subtraction can ever underflow."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "GcdOmegaGraphChromaticNumber.scaledClique",
+      "justification": "Nat division `(x.val + 1) / 2 ^ k` has strictly positive denominator 2^k >= 1 and is conjoined with the divisibility guard `2 ^ k | x.val + 1`, so whenever the branch holds the division is exact with zero remainder."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "GcdOmegaGraphChromaticNumber.scaled_clique",
+      "justification": "Nat division `n / 2 ^ k` intentionally computes floor(n / 2^k) = floor(R) matching claims.md C2 (`pi(floor(R)) + 1`); denominator 2^k >= 1 is never zero."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "GcdOmegaGraphChromaticNumber.small_ratio",
+      "justification": "Nat division `n / 2 ^ k` intentionally computes floor(n / 2^k) = floor(R) matching claims.md C1; denominator 2^k >= 1 is strictly positive and under `n < 2 * 2^k` the quotient is 0 or 1 so `Nat.primeCounting (n / 2 ^ k) = 0`."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "GcdOmegaBlind.baseClique",
+      "justification": "Nat division `n / 2 ^ k` in `Nat.primesLE (n / 2 ^ k)` intentionally computes floor(n / 2^k) = floor(R) for integer primes p <= R; denominator 2^k >= 1 is strictly positive for all k : Nat."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "GcdOmegaBlind.baseClique_isNClique",
+      "justification": "Nat division `n / 2 ^ k` intentionally computes floor(n / 2^k) = floor(R) in `Nat.primeCounting (n / 2 ^ k) + 1`; denominator 2^k >= 1 is strictly positive."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "GcdOmegaBlind.chromaticNumber_gcdOmegaGraph",
+      "justification": "Nat division `n / 2 ^ k` intentionally computes floor(n / 2^k) matching claims.md C; denominator 2^k >= 1 is strictly positive for all k : Nat."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "GcdOmegaBlind.chromaticNumber_ge_primeCounting_succ",
+      "justification": "Nat division `n / 2 ^ k` intentionally computes floor(n / 2^k) = floor(R) matching claims.md C2; denominator 2^k >= 1 is strictly positive."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "GcdOmegaBlind.scaling_chromaticNumber_le",
+      "justification": "Both Nat subtractions (`2 ^ K * q - 1` and `q - 1`) are guarded by `hq : Nat.Prime q`, giving q >= 2 and 2^K * q >= 2 (indeed >= 8 under `hK : 2 ^ K * q <= 3 ^ K`), so neither subtraction can ever underflow."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "GcdOmegaBlind.subcritical_edgeless",
+      "justification": "Nat division `n / 2 ^ k` intentionally computes floor(n / 2^k) = floor(R) matching claims.md C1; denominator 2^k >= 1 is strictly positive and under `hR : n < 2 * 2 ^ k` the quotient is 0 or 1."
+    }
+  ]
+}
