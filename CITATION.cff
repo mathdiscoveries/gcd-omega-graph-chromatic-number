@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "Chromatic number pi(n/2^k) + 1 for the graph joining x and y when gcd(x, y) has exactly k prime factors"
+title: "Chromatic number pi(n/2^k) + 1 on {1, ..., n} (n >= 1, k >= 0) for the graph joining x and y when gcd(x, y) has exactly k prime factors"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

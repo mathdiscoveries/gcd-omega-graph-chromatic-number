@@ -1,4 +1,4 @@
-# Chromatic number pi(n/2^k) + 1 for the graph joining x and y when gcd(x, y) has exactly k prime factors
+# Chromatic number pi(n/2^k) + 1 on {1, ..., n} (n >= 1, k >= 0) for the graph joining x and y when gcd(x, y) has exactly k prime factors
 
 Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 
