@@ -1,0 +1,38 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "GcdOmegaGraphChromaticNumber/fidelity.json",
+      "source_sha256": "c51d34efd9cbb31fc68f6495d098975a3c9f5304545dff174b4d6c723a25560b",
+      "source_lines": 122,
+      "reader_sha256": "245b790b885a7d99820f028b9296e59b279a61ad80a1ecf095184bfeba205d07",
+      "reader_lines": 101,
+      "summary": "standalone reader metadata export; reader prose normalized"
+    },
+    {
+      "path": "GcdOmegaGraphChromaticNumber/receipt.json",
+      "source_sha256": "fe65d8c97738a751910926fdf69809f2f9a60ca405e48921ae524204dd78fd7f",
+      "source_lines": 2216,
+      "reader_sha256": "78b7d79ca8aca3c5be9dbe09d02f2a7575f42db58209783364841dcf4ba8bbd5",
+      "reader_lines": 2198,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "aa2bfd412f2b010e054f7108b8e27f0782924f36764f49e327a3d7dced677162",
+      "source_lines": 24,
+      "reader_sha256": "6deb0df29e7ca199201b1ebc90a966f95b771c6d0c8cdf5b86f5901c68f3e1f1",
+      "reader_lines": 26,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "6067576e829f716e64b61f0d7230a1b765a39a183c5d0153b394e038bc601f51",
+      "source_lines": 117,
+      "reader_sha256": "65934de799d6475743d498da8da24da53f8a3010f9f1e3fd3e7ceff352dc5cd5",
+      "reader_lines": 117,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

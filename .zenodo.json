@@ -27,6 +27,16 @@
       "identifier": "https://mathdiscoveries.org/results/gcd-omega-graph-chromatic-number",
       "relation": "isSupplementTo",
       "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.7508/ijmsi.2014.02.001",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.37236/963",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

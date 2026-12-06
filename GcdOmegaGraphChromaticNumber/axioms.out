@@ -4,3 +4,211 @@
 'GcdOmegaGraphChromaticNumber.scaled_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GcdOmegaGraphChromaticNumber.chromaticNumber_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GcdOmegaGraphChromaticNumber.plateau_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.AnalyticTail.F1_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.AnalyticTail.F1_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.AnalyticTail.F1_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.AnalyticTail.F1_upper_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.AnalyticTail.F34_factor_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.AnalyticTail.F34_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.AnalyticTail.F34_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.AnalyticTail.F34_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.AnalyticTail.F34_upper_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.AnalyticTail.S34_le_three_mul_F34' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.AnalyticTail.S34_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.AnalyticTail.analytic_finite_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.AnalyticTail.analytic_tail_ge_2pow48' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.AnalyticTail.card_heavy_le_analytic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.AnalyticTail.card_heavy_le_rankin_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.AnalyticTail.card_primes_Ioc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.AnalyticTail.tail1Fin_D0_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.AnalyticTail.tail1Fin_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.AnalyticTail.tail1Fin_upper_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.chebS_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.chebS_eq_sum_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.chebS_le_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.floor_div_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.floor_nat_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.logFact_bounds_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.logFact_bounds_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.logFact_eq_sum_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.logFact_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.logFact_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.logFact_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.log_cube_div_self_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.log_div_rpow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.log_div_self_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.log_sq_div_self_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.pi_lower_1e8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.pi_lower_524288' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.pi_sub_le_theta_sub_div_log' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.pi_upper_1e8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.pi_upper_524288' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.pi_upper_exp100' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.pi_upper_of_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.primeCounting_floor_le_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.psi_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.psi_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.psi_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.psi_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.psi_sub_div_six_le_chebS' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.psi_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.psi_zero_of_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.theta_div_log_le_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.theta_le_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.theta_lower_of_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Chebyshev.theta_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.HistCerts.hc_8192_2pow48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.HistCheck.UVal_mono' depends on axioms: [propext, Quot.sound]
+'GcdOmegaGraphChromaticNumber.HistCheck.applyMB_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.HistCheck.bitLen64_log_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.HistCheck.bitLen64_spec' depends on axioms: [propext, Quot.sound]
+'GcdOmegaGraphChromaticNumber.HistCheck.card_heavy_le_computeHist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.HistCheck.hc_block_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.HistCheck.listSigma_le_lightTailSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.HistCheck.listW_lt_four_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.HistCheck.natMax_eq_max' depends on axioms: [propext, Quot.sound]
+'GcdOmegaGraphChromaticNumber.HistCheck.piMinus_le_primeCounting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.HistCheck.pow2Lo_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.HistCheck.pow2_le_pow2Hi_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.HistCheck.pow64_eq' depends on axioms: [propext]
+'GcdOmegaGraphChromaticNumber.HistCheck.primeCounting_le_piPlus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.HistCheck.rankWeight_le_iff' depends on axioms: [propext, Quot.sound]
+'GcdOmegaGraphChromaticNumber.HistCheck.rankWeight_spec' depends on axioms: [propext, Quot.sound]
+'GcdOmegaGraphChromaticNumber.NestedCheck.binIdx_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.NestedCheck.isqrtSmall_eq_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.NestedCheck.mem_enumNC_of_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.NestedCheck.natMax_eq_max' depends on axioms: [propext, Quot.sound]
+'GcdOmegaGraphChromaticNumber.NestedCheck.natMin_eq_min' depends on axioms: [propext, Quot.sound]
+'GcdOmegaGraphChromaticNumber.NestedCheck.nc_211_8192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.NestedCheck.nc_interval_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Plateaus.checkBucket_sound' depends on axioms: [propext, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Plateaus.checkPair_symm' depends on axioms: [propext, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Plateaus.commonCount_cons_cons' does not depend on any axioms
+'GcdOmegaGraphChromaticNumber.Plateaus.commonCount_nil_right' does not depend on any axioms
+'GcdOmegaGraphChromaticNumber.Plateaus.commonCount_symm' depends on axioms: [propext, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Plateaus.mem_enumNonIso_of_noniso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.Plateaus.natMin_eq_min' depends on axioms: [propext, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Plateaus.omega_gcd_factored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Plateaus.plateau_lt_211' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.Plateaus.plateau_of_checkPlateauStep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.PrimeSieve.countBits_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.PrimeSieve.countBits_and_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.PrimeSieve.countBits_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.PrimeSieve.isPrimeFast_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.PrimeSieve.oddPrimePrefix_eq_countBits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.PrimeSieve.piFast_eq_primeCounting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.PrimeSieve.piTree_valid' depends on axioms: [propext]
+'GcdOmegaGraphChromaticNumber.PrimeSieve.pop4_eq_countBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.PrimeSieve.pop64_eq_countBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.PrimeSieve.primeMask_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.PrimeSieve.testBit_primeMask_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.chromaticNumber_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.colorable_k_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.eq_of_dvd_of_omega_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.eq_of_perm_of_pairwise_le' depends on axioms: [propext]
+'GcdOmegaGraphChromaticNumber.factor_two_pow_odd' depends on axioms: [propext, Quot.sound]
+'GcdOmegaGraphChromaticNumber.floor_div_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.fourClass_upper_of_kfree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.heavyQ_eq_of_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.heavy_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.iota_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.iota_inj_on_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.iota_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.iota_pos_of_odd_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.iota_strictMono_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.iota_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.isOddPrimeList_dropLast' depends on axioms: [propext]
+'GcdOmegaGraphChromaticNumber.isOddPrimeList_listW_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.isOddPrimeList_pair_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.isOddPrimeList_primeFactorsList_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.isOddPrimeList_prod_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.isOddPrimeList_take' depends on axioms: [propext]
+'GcdOmegaGraphChromaticNumber.le_listMax_of_mem' depends on axioms: [propext, Quot.sound]
+'GcdOmegaGraphChromaticNumber.light_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.listMax_eq_getLast' depends on axioms: [propext]
+'GcdOmegaGraphChromaticNumber.listMax_le_two_thirds_of_isLightQ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.listMax_mem' depends on axioms: [propext]
+'GcdOmegaGraphChromaticNumber.listSigma_replicate_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.listV_ge_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.listV_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.listW_eq_listV_mul_half_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.listW_ge_three_halves_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.listW_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.oddFactors_eq_of_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.omega_dvd_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.omega_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.omega_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.omega_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.omega_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.omega_prefixD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.omega_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.omega_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.prefixD_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.prefixD_eq_of_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.primeCounting_eq_card_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.primeCounting_eq_of_no_prime_between' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.primeCounting_inj_on_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.primeCounting_minFac_le_sqrt_of_not_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.primeCounting_pos_of_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.primeCounting_strictMono_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.primeFactorsList_two_pow_mul_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.prod_eq_dropLast_mul_max' depends on axioms: [propext]
+'GcdOmegaGraphChromaticNumber.prod_take_le_of_subperm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.prod_take_primeFactorsList_le_of_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GcdOmegaGraphChromaticNumber.rank_reservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.sigma_eq_listSigma_oddFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.sigma_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.sigma_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.three_pow_factors_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.two_pow_dvd_iff_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GcdOmegaGraphChromaticNumber.two_pow_factors_le' depends on axioms: [propext, Classical.choice, Quot.sound]

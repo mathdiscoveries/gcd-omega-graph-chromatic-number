@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "gcd_omega_graph_chromatic_number",
+  "name": "GcdOmegaGraphChromaticNumber",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }
