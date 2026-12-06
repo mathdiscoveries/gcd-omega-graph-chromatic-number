@@ -61,7 +61,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "All 6 of 6 numbered results proved unconditionally in pure-kernel Lean 4 + Mathlib (0 sorry, 0 native_decide, standard axioms only)."
+  scope: "All 6 of 6 numbered results are checked in pure-kernel Lean 4 + Mathlib (0 sorry, 0 native_decide, standard axioms [propext, Quot.sound, Classical.choice] only). Five results (chromaticNumber_eq, coprimeColour_proper, small_ratio, scaled_clique, and chromaticNumber_lower) hold unconditionally over their stated parameter domains (n >= 1 and k >= 0; with n < 2 * 2^k for small_ratio and 2 * 2^k <= n for scaled_clique). The sixth result, plateau_scaling, is a conditional transfer theorem: for any prime q and reference exponent K satisfying 2^K * q <= 3^K, if the nonisolated part of G(2^K * q - 1, K) admits a colouring with at most pi(q - 1) + 1 colours, then the same palette bound chi(G(n, k)) <= pi(q - 1) + 1 holds for G(n, k) whenever 0 < n < 2^k * q and k is nonnegative (applied internally to 46 kernel-checked plateau certificates in the proof of chromaticNumber_eq)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -93,14 +93,14 @@ alignment:
   namespace: "GcdOmegaGraphChromaticNumber"
   theorems:
     - name: "chromaticNumber_eq"
-      informal: "C. The exact chromatic number for all positive sizes and nonnegative k."
+      informal: "C. The exact chromatic number chi(G(n, k)) = pi(floor(n / 2^k)) + 1 for every positive integer n >= 1 and every nonnegative integer k."
     - name: "coprimeColour_proper"
-      informal: "C0. Both the palette bound and properness for the specified colouring."
+      informal: "C0. For every n >= 1, coprimeColour uses at most pi(n) + 1 colours (values in {0, ..., pi(n)}) and properly colours the coprime graph G(n, 0)."
     - name: "small_ratio"
-      informal: "C1. The small-ratio graph is edgeless and needs exactly one colour."
+      informal: "C1. For every n >= 1 and k >= 0 with n < 2 * 2^k, the graph G(n, k) is edgeless, chi(G(n, k)) = 1, and pi(floor(n / 2^k)) = 0."
     - name: "scaled_clique"
-      informal: "C2. The explicit clique has the claimed cardinality whenever R≥2."
+      informal: "C2. Whenever 2 * 2^k <= n (i.e., R = floor(n / 2^k) >= 2), scaledClique n k is a clique in G(n, k) of cardinality pi(floor(n / 2^k)) + 1."
     - name: "chromaticNumber_lower"
-      informal: "C2. The lower bound also applies in the edgeless range."
+      informal: "C2. For every n >= 1 and k >= 0 (including the edgeless range), chi(G(n, k)) >= pi(floor(n / 2^k)) + 1."
     - name: "plateau_scaling"
-      informal: "C3. Colouring the nonisolated vertices of the maximal plateau graph suffices for every size and exponent below that prime threshold."
+      informal: "C3. Conditional plateau-scaling transfer theorem: for any prime q and reference exponent K satisfying 2^K * q <= 3^K, if the induced subgraph on the nonisolated vertices of G(2^K * q - 1, K) admits a colouring with at most pi(q - 1) + 1 colours, then chi(G(n, k)) <= pi(q - 1) + 1 for G(n, k) whenever 0 < n < 2^k * q and k is nonnegative."
