@@ -11,9 +11,11 @@ import Mathlib.Tactic.Linarith
 /-!
 # Certified NC intervals covering `[211, 8192]`
 
-18 pure-kernel `decide +kernel` checks proving `nc_211_8192`.
+18 pure-kernel `decide +kernel` checks of consecutive intervals (`nc_01`, from `211`,
+through `nc_18`, ending at `8192`) proving `nc_211_8192`, regime 3 of the five-regime
+assembly in `GcdOmegaGraphChromaticNumber.Basic`.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Attribution: AI systems built and directed by Tyler B. Hughes.
 -/
 
 set_option autoImplicit false

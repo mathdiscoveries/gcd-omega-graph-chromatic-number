@@ -14,17 +14,18 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 
 /-!
-# Section 7: Pure-kernel histogram check HC (`2^{15} ≤ n / 2^k ≤ 2^{48}`)
+# Section 7: Pure-kernel histogram check HC (`2^{13} ≤ n / 2^k ≤ 2^{48}`)
 
 Zero-root, zero-`x^128`, linear-time list-shift DP verifier covering any range
-`[2^{E_start}, 2^{E_end}]` (`E_end ≤ 48`) on grid `g` using:
+`[2^{E_start}, 2^{E_end}]` (`E_end ≤ 48`) on grid `g`; `HistCerts` applies it from
+`E_start = 13` (`8192`, certificate `hc_13_28`) to `E_end = 48`, using:
 - `PrimeSieve.piFast` for `x ≤ D0 = 524,288`
 - `Chebyshev.{pi_lower_524288, pi_upper_524288, pi_lower_1e8, pi_upper_1e8}` above `D0`
 - Exact `pow2Lo` / `pow2Hi` tables (`S = 100,000`) verified in `decide +kernel`
 - Direct stars-and-bars Finset counting proof of Lemma 7.3 (zero formal power series!)
 - Characterization of `V(Q) < 4` (`6` small prefixes) and two-threshold Hall condition (Lemma 7.5).
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Attribution: AI systems built and directed by Tyler B. Hughes.
 -/
 
 set_option autoImplicit false

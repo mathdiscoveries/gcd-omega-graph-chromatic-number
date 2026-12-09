@@ -29,7 +29,7 @@ Proves from first principles using only `Real.log_le_sub_one_of_pos`, Mathlib's
 5. Explicit `θ(x)` lower bound from `ψ(x)` via `k = 2, k = 3, k ≥ 4` prime powers
 6. Finite-cut telescoping upper bound on `π(⌊x⌋₊)` (zero integrals!).
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Attribution: AI systems built and directed by Tyler B. Hughes.
 -/
 
 set_option autoImplicit false

@@ -15,7 +15,7 @@ Affirmative and negative definition tests for every custom core identifier
 and exact kernel-bound non-vacuity witnesses (`∃ ..., True`) for all 6 frozen theorems in
 `Challenge.lean` / `Graph.lean`.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Attribution: AI systems built and directed by Tyler B. Hughes.
 -/
 
 set_option autoImplicit false

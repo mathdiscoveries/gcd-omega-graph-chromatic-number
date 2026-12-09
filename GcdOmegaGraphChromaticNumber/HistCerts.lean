@@ -10,12 +10,14 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 /-!
-# Section 7 Certificates: Pure-kernel histogram verification on `[32768, 2^{48}]`
+# Section 7 Certificates: Pure-kernel histogram verification on `[8192, 2^{48}]`
 
-Two compact `decide +kernel` certificates (`g = 24` on `[2^{15}, 2^{28}]` and `g = 12` on
-`[2^{27}, 2^{48}]`) covering the entire continuous range `32768 ≤ n / 2^k ≤ 2^{48}`.
+Two compact `decide +kernel` certificates (`hc_13_28`: `g = 24` on `[2^{13}, 2^{28}]`, and
+`hc_27_48`: `g = 12` on `[2^{27}, 2^{48}]`) covering the entire continuous range
+`8192 ≤ n / 2^k ≤ 2^{48}`, regime 4 of the five-regime assembly in
+`GcdOmegaGraphChromaticNumber.Basic`.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Attribution: AI systems built and directed by Tyler B. Hughes.
 -/
 
 set_option autoImplicit false

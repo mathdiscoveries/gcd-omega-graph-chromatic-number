@@ -21,7 +21,7 @@ together with the exact soundness theorem:
 
 Zero `sorry`, zero `native_decide`, strictly standard axioms.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Attribution: AI systems built and directed by Tyler B. Hughes.
 -/
 
 set_option autoImplicit false

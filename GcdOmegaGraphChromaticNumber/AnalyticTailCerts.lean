@@ -26,7 +26,7 @@ at `x ∈ {2000, 10000, D0 = 524,288}` via:
 
 Total `decide +kernel` runtime is `< 0.2s`, zero `sorry`, zero `native_decide`.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Attribution: AI systems built and directed by Tyler B. Hughes.
 -/
 
 set_option autoImplicit false

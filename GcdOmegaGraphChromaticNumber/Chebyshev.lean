@@ -22,7 +22,7 @@ and pure-dyadic finite cut chains `u = x^{1/2}, x/2^K, ..., x/2, x` to prove:
 - `pi_upper_1e8`:     `x ≥ 10^8     → π(⌊x⌋₊) ≤ (1203 / 1000) * x / log x`
 - `pi_upper_exp100`:  `x ≥ exp 100  → π(⌊x⌋₊) ≤ (1122 / 1000) * x / log x`
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Attribution: AI systems built and directed by Tyler B. Hughes.
 -/
 
 set_option autoImplicit false

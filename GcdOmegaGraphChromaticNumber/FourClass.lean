@@ -20,7 +20,7 @@ Pure-kernel formalization of Section 4 of the proof:
 - Theorem 4.7 + Lemma 4.8 (`fourClass_upper_of_kfree`): `k`-free master reduction used by
   Sections 6 (`NC`), 7 (`HC`), and 8 (`AnalyticTail`).
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Attribution: AI systems built and directed by Tyler B. Hughes.
 -/
 
 set_option autoImplicit false

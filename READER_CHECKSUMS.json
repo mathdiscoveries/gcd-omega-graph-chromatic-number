@@ -1,28 +1,82 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
+      "path": "GcdOmegaGraphChromaticNumber/AnalyticTail.lean",
+      "source_sha256": "3898bfe8c24fb31412b1397e066aa052f63d711f2dfce18a036a7cbe72cba089",
+      "source_lines": 1811,
+      "reader_sha256": "3898bfe8c24fb31412b1397e066aa052f63d711f2dfce18a036a7cbe72cba089",
+      "reader_lines": 1811,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "580d5b6131c7a201a93b453b188c4abfb0d78949189bab115a9e2686fe951468"
+    },
+    {
+      "path": "GcdOmegaGraphChromaticNumber/HistCerts.lean",
+      "source_sha256": "4f51b08457eca4c7fd6e7c563f7352c94053d03f4363fc17e28c7ab497d34717",
+      "source_lines": 64,
+      "reader_sha256": "4f51b08457eca4c7fd6e7c563f7352c94053d03f4363fc17e28c7ab497d34717",
+      "reader_lines": 64,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "6f8f82be00a97ea6b7fca3220704606fe02159ea8d39fc6f3c39bd1c80462696"
+    },
+    {
+      "path": "GcdOmegaGraphChromaticNumber/HistCheck.lean",
+      "source_sha256": "db2acaaac153228b13c0f870b92ce3f7db224b623f24a82123806189f2c1d5e6",
+      "source_lines": 2486,
+      "reader_sha256": "db2acaaac153228b13c0f870b92ce3f7db224b623f24a82123806189f2c1d5e6",
+      "reader_lines": 2486,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "a6941b60ad0c880df944999b4aad133ddbe4befe1b2730321305f56f9ed103b6"
+    },
+    {
+      "path": "GcdOmegaGraphChromaticNumber/NestedCerts.lean",
+      "source_sha256": "9abb3c429bd9e31457fc644724170f0a221689a1195de3c4c4279c183b103c46",
+      "source_lines": 98,
+      "reader_sha256": "9abb3c429bd9e31457fc644724170f0a221689a1195de3c4c4279c183b103c46",
+      "reader_lines": 98,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "62d2edbf377add17c13339754b05f416f9e427ee7f5d295fcf9711906d3c9211"
+    },
+    {
+      "path": "GcdOmegaGraphChromaticNumber/NestedCheck.lean",
+      "source_sha256": "b1260eb4e7db59b76973781586f510a4dcebb1c26f695eb952c5cf7f13039af5",
+      "source_lines": 1155,
+      "reader_sha256": "b1260eb4e7db59b76973781586f510a4dcebb1c26f695eb952c5cf7f13039af5",
+      "reader_lines": 1155,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "92530c8f968cd002f3844a03572215152f84ccad362da37e90dfdb7d2704edee"
+    },
+    {
+      "path": "GcdOmegaGraphChromaticNumber/PrimeSieveData.lean",
+      "source_sha256": "3b80acb9f17c5f5e5fb8f06c2e8c44ae97033687c6f3fffeeea6a1b6ec8c9d09",
+      "source_lines": 745,
+      "reader_sha256": "3b80acb9f17c5f5e5fb8f06c2e8c44ae97033687c6f3fffeeea6a1b6ec8c9d09",
+      "reader_lines": 745,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "3346eacef8c643a3a9754c078b1011633faaf79b68fcbab61ae5d2acd34301ff"
+    },
+    {
       "path": "GcdOmegaGraphChromaticNumber/fidelity.json",
-      "source_sha256": "c51d34efd9cbb31fc68f6495d098975a3c9f5304545dff174b4d6c723a25560b",
-      "source_lines": 122,
-      "reader_sha256": "245b790b885a7d99820f028b9296e59b279a61ad80a1ecf095184bfeba205d07",
-      "reader_lines": 101,
-      "summary": "standalone reader metadata export; reader prose normalized"
+      "source_sha256": "654ddf5e874c83932654af507f1fd4510e0ee344d933d4a505be511e4934ddab",
+      "source_lines": 123,
+      "reader_sha256": "a0fe96d7c2855cac85c20289f1ded595cf2d7c643c3cf76dbaacd901f7b99590",
+      "reader_lines": 102,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "GcdOmegaGraphChromaticNumber/receipt.json",
-      "source_sha256": "fe65d8c97738a751910926fdf69809f2f9a60ca405e48921ae524204dd78fd7f",
-      "source_lines": 2216,
-      "reader_sha256": "78b7d79ca8aca3c5be9dbe09d02f2a7575f42db58209783364841dcf4ba8bbd5",
-      "reader_lines": 2198,
-      "summary": "standalone reader metadata export"
+      "source_sha256": "f173393fbb93c996c86e5adddddaaa4b8790ab7de15a404c08842bb642ab2028",
+      "source_lines": 2248,
+      "reader_sha256": "753f6c6f62260848e87b1531221c91c3dad583f1280a5039774b210be261322b",
+      "reader_lines": 2206,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "aa2bfd412f2b010e054f7108b8e27f0782924f36764f49e327a3d7dced677162",
+      "source_sha256": "7852ca5d2d3a73622d987aa87d230eb6a4a110f81bef01b52b786c129549dfb7",
       "source_lines": 24,
-      "reader_sha256": "6deb0df29e7ca199201b1ebc90a966f95b771c6d0c8cdf5b86f5901c68f3e1f1",
+      "reader_sha256": "5cde6f5eb8cf9b79c0664047f0c1028d5b851ec80c595637bf8877e25d6c107b",
       "reader_lines": 26,
       "summary": "reader checksum note added"
     },

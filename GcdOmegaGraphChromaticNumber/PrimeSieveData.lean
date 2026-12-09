@@ -9,7 +9,7 @@ module
 # Precomputed radix-8 prime-counting tree up to D0 = 524,288 (2^19)
 
 Verified in the Lean 4 kernel against the repeated-doubling GMP bitmask sieve
-in `GcdOmegaGraphChromaticNumber.PrimeSieve` (0 axioms, 0 native_decide).
+in `GcdOmegaGraphChromaticNumber.PrimeSieve` (zero nonstandard axioms, 0 native_decide).
 -/
 
 set_option autoImplicit false

@@ -10,16 +10,22 @@ public import GcdOmegaGraphChromaticNumber.FourClass
 import Mathlib.Tactic.Linarith
 
 /-!
-# Section 6: Nested-rank check NC (`211 ≤ n / 2^k ≤ 32,768`)
+# Section 6: Nested-rank check NC (regime `211 ≤ n / 2^k ≤ 8192`)
 
 Pure-kernel implementation and soundness proof (Lemmas 6.1–6.2) of the nested-rank
-check NC on 21 consecutive intervals covering `[211, 32768]`, proving:
+check NC. `checkNC X Y` accepts any interval with `2 ≤ X ≤ Y ≤ 32768`, and
+`nc_interval_upper` turns each accepted interval into the chromatic upper bound on it.
+`NestedCerts` certifies 18 consecutive intervals covering `[211, 8192]`, proving
+`nc_211_8192`:
 
-  `211 ≤ n / 2^k → n / 2^k ≤ 32768 → (graph n k).chromaticNumber ≤ π(n / 2^k) + 1`.
+  `211 ≤ n / 2^k → n / 2^k ≤ 8192 → (graph n k).chromaticNumber ≤ π(n / 2^k) + 1`.
+
+This is regime 3 of the five-regime assembly in `GcdOmegaGraphChromaticNumber.Basic`;
+the histogram check HC (`HistCerts.hc_8192_2pow48`) takes over from `8192`.
 
 All decision procedures are 100% structurally recursive (zero `Acc.rec`, zero `native_decide`).
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Attribution: AI systems built and directed by Tyler B. Hughes.
 -/
 
 set_option autoImplicit false

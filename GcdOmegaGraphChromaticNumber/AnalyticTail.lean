@@ -31,9 +31,9 @@ Architecture:
    - `[60, 220]`: `T = 10000`
    - `[220, 1500]`: `T = D0 = 524,288`
    - `[1500, ∞)`: `T = ⌊L^2⌋₊`
-4. Unified two-threshold `fourClass_upper_of_kfree` (`G = ⌊0.816 R/L⌋`, `C = ⌊0.317 R/L⌋`).
+4. Unified two-threshold `fourClass_upper_of_kfree` (`G = ⌊0.822 R/L⌋`, `C = ⌊0.319 R/L⌋`).
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Attribution: AI systems built and directed by Tyler B. Hughes.
 -/
 
 set_option autoImplicit false

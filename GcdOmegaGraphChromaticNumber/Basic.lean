@@ -28,7 +28,7 @@ Complete 100% pure-kernel formalization of all 6 frozen theorems in `Challenge.l
 
 Zero `sorry`, zero `native_decide`, zero external hypotheses, strictly standard Lean axioms.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Attribution: AI systems built and directed by Tyler B. Hughes.
 -/
 
 set_option autoImplicit false

@@ -18,7 +18,7 @@ with `plateau_scaling` (Lemma 3.2) to prove
 
   `2 ≤ n / 2^k → n / 2^k < 211 → (graph n k).chromaticNumber ≤ π(n / 2^k) + 1`.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Attribution: AI systems built and directed by Tyler B. Hughes.
 -/
 
 set_option autoImplicit false

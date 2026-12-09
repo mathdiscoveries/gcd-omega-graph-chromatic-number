@@ -21,7 +21,7 @@ Pure-kernel proofs of five of the six frozen statements in `Challenge.lean` / `G
 
 plus the `k = 0` case of `chromaticNumber_eq` and foundational `Ω(m)` / `π(n)` lemmas.
 
-Attribution: AI research agents built and directed by Tyler B. Hughes.
+Attribution: AI systems built and directed by Tyler B. Hughes.
 -/
 
 set_option autoImplicit false
