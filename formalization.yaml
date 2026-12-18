@@ -57,6 +57,114 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Unitary Cayley graphs `X_n` and gcd-graphs `X_n(D)` on `Z_n` (defined by difference `gcd(x - y, n)` rather than endpoint `gcd(x, y)`), chromatic number `chi(X_n) = lpf(n)`."
+  - title: "Estimates of some functions over primes without R.H."
+    authors:
+      - "P. Dusart"
+    id: "https://arxiv.org/abs/1002.0442"
+    type: paper
+    location: "Preprint, arXiv:1002.0442v1 (2010)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full text read (arXiv:1002.0442v1). Explicit prime-counting bounds without RH cited as non-required background context in Section 6 of the companion paper."
+  - title: "Coloring the n-smooth numbers with n colors"
+    authors:
+      - "A. E. Caicedo"
+      - "T. A. C. Chartier"
+      - "P. P. Pach"
+    id: "https://arxiv.org/abs/1902.00446"
+    type: paper
+    location: "Electronic Journal of Combinatorics 28 (2021), no. 1, #P1.34; arXiv:1902.00446v2"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full text read (arXiv:1902.00446v2). Related arithmetic graph-coloring background cited in the companion paper."
+  - title: "From the 1-2-3 Conjecture to the Riemann Hypothesis"
+    authors:
+      - "J. Grytczuk"
+    id: "https://arxiv.org/abs/2003.02887"
+    type: paper
+    location: "Preprint, arXiv:2003.02887v1 (2020)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full text read (arXiv:2003.02887v1). Background survey covering related arithmetic graph coloring cited in the companion paper."
+  - title: "Coprime mappings and lonely runners"
+    authors:
+      - "T. Bohman"
+      - "F. Peng"
+    id: "https://doi.org/10.1112/mtk.12131"
+    type: paper
+    location: "Mathematika 68 (2022), no. 3, 784-804; https://arxiv.org/abs/2109.09860"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full text of arXiv:2109.09860v1 read; journal version was not read. Background reference on coprime mappings cited in the companion paper."
+  - title: "On cycles in the coprime graph of integers"
+    authors:
+      - "P. Erdős"
+      - "G. N. Sárközy"
+    id: "https://doi.org/10.37236/1323"
+    type: paper
+    location: "Electronic Journal of Combinatorics 4 (1997), no. 2, #R8, 11 pp."
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full text read. Classical coprime graph on {1, ..., n} (k = 0 specialization G(n, 0))."
+  - title: "On extremal sets without coprimes"
+    authors:
+      - "R. Ahlswede"
+      - "L. H. Khachatrian"
+    id: "https://doi.org/10.4064/aa-66-1-89-99"
+    type: paper
+    location: "Acta Arithmetica 66 (1994), no. 1, 89-99"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full text read. Extremal coprime-free subsets of {1, ..., n}, dual to coprime-graph colouring bounds."
+  - title: "Mémoire sur les nombres premiers"
+    authors:
+      - "P. L. Tchebichef"
+      - "P. L. Chebyshev"
+    id: "https://www.numdam.org/item/JMPA_1852_1_17__366_0/"
+    type: paper
+    location: "Journal de Mathématiques Pures et Appliquées (1) 17 (1852), 366-390"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Full text read (Numdam open-access scan). Elementary 30-identity T(x) - T(x/2) - T(x/3) - T(x/5) + T(x/30) formalized in ChebyshevCore.lean and Chebyshev.lean."
+  - title: "Elementary methods in the study of the distribution of prime numbers"
+    authors:
+      - "H. G. Diamond"
+    id: "https://doi.org/10.1090/S0273-0979-1982-15057-1"
+    type: paper
+    location: "Bulletin of the American Mathematical Society (N.S.) 7 (1982), no. 3, 553-589"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full text read. Exposition of Chebyshev's 30-identity constants and Sylvester's refinements (pp. 555, 562-563)."
+  - title: "Approximate formulas for some functions of prime numbers"
+    authors:
+      - "J. B. Rosser"
+      - "L. Schoenfeld"
+    id: "https://doi.org/10.1215/ijm/1255631807"
+    type: paper
+    location: "Illinois Journal of Mathematics 6 (1962), no. 1, 64-94"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Primary scan pp. 69-70 inspected (Theorem 1, Corollary 1, Corollary 1 to Theorem 8). Historical prime-counting bounds completely replaced in this formalization by pure-kernel Chebyshev bounds."
+  - title: "Partition regularity of Pythagorean pairs"
+    authors:
+      - "N. Frantzikinakis"
+      - "O. Klurman"
+      - "J. Moreira"
+    id: "https://arxiv.org/abs/2309.10636"
+    type: paper
+    location: "Forum Math. Pi 13 (2025), e5; arXiv:2309.10636"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Inspected in the shared initial prior-work search log while screening unrelated arithmetic-colouring candidates; does not address gcd-Omega graphs."
+  - title: "Quantitative lower bound for Pythagorean pairs in boxes of prime powers"
+    authors:
+      - "R. Xiao"
+    id: "https://arxiv.org/abs/2610.20311"
+    type: paper
+    location: "Preprint, arXiv:2610.20311 (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Inspected in the shared initial prior-work search log while screening unrelated arithmetic-colouring candidates; does not address gcd-Omega graphs."
 
 related_formalizations: []
 
@@ -71,15 +179,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, Verify.lean); the completed local kernel build and specification check are recorded in GcdOmegaGraphChromaticNumber/receipt.json, and independent Palomar Comparator replay is pending submission; individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while completed mechanical verification was performed locally by the Lean 4 kernel (lake build and Verify.lean axiom checks) together with the kernel-extracted specification check of the Challenge.lean statements, both recorded in receipt.json; independent Palomar Comparator replay is pending submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) performed the completed local mechanical proof checking, and the kernel-extracted specification check of the Challenge.lean statements is recorded in receipt.json. Independent mechanical replay by Palomar Comparator in the Palomar submission pipeline is pending submission. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
-
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 fidelity:
   divergences: "None."
 
@@ -87,7 +194,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked via GcdOmegaGraphChromaticNumber/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent mechanical replay in the Palomar submission pipeline is pending submission. An automated statement-fidelity assessment mapped the 6 formal Lean theorem statements against their informal mathematical statements; the pinned GcdOmegaGraphChromaticNumber/fidelity.json records the claim-mapping ledger, non-vacuity witness references, domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
+  notes: "Checked via GcdOmegaGraphChromaticNumber/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent mechanical replay in the Palomar submission pipeline is pending submission. An automated statement-fidelity assessment mapped the 6 formal Lean theorem statements against their informal mathematical statements; the pinned GcdOmegaGraphChromaticNumber/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "GcdOmegaGraphChromaticNumber"
