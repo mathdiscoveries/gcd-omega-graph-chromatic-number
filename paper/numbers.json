@@ -1,0 +1,1394 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "lean_zero_sorry",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_zero_native_decide",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_decls_verified",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "d0_power_of_two",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sieve_prime_count_matches_lean",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "grid_matches_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "python_box_runs",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plateau_first_prime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plat_kmax_at_qmax",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "plat_size_max_at_qmax",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "nc_all_pass",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "nc_starts_at_plateau_bound",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "nc_hi_power_of_two",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hc_power_table_g24",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hc_power_table_g12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hc_covers",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "chebyshev_A_matches_lean",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cheb_lower_below_A",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "psi_lo_is_A",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "psi_hi_above_6A5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cheb_d0_band_holds",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "regime5_lower_is_lean",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "r5_L0_matches_lean",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "r5_L0_print",
+      "ok": true
+    },
+    {
+      "detail": "s34_2k",
+      "name": "tail_s34_2k",
+      "ok": true
+    },
+    {
+      "detail": "s34_10k",
+      "name": "tail_s34_10k",
+      "ok": true
+    },
+    {
+      "detail": "f1_d0",
+      "name": "tail_f1_d0",
+      "ok": true
+    },
+    {
+      "detail": "f34_d0",
+      "name": "tail_f34_d0",
+      "ok": true
+    },
+    {
+      "detail": "tail_2k",
+      "name": "tail_tail_2k",
+      "ok": true
+    },
+    {
+      "detail": "tail_10k",
+      "name": "tail_tail_10k",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "fc_k",
+      "note": "input_param: k of the share panel",
+      "raw": "4"
+    },
+    {
+      "key": "fc_mult",
+      "note": "input_param: n = 2^k R",
+      "raw": "16"
+    },
+    {
+      "key": "fc_r_hi",
+      "note": "input_param: largest R",
+      "raw": "128"
+    },
+    {
+      "key": "fc_r_lo",
+      "note": "input_param: smallest R",
+      "raw": "8"
+    },
+    {
+      "key": "grid_k",
+      "note": "input_param: largest k in exact grid",
+      "raw": "6"
+    },
+    {
+      "key": "grid_n",
+      "note": "input_param: largest n in exact grid",
+      "raw": "64"
+    },
+    {
+      "key": "plat_brute_limit",
+      "note": "input_param: brute-force order limit",
+      "raw": "1024"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "grid_table": "$k$ & $n = 8$ & $n = 16$ & $n = 32$ & $n = 48$ & $n = 64$ \\\\\n\\midrule\n0 & 5 & 7 & 12 & 16 & 19 \\\\\n1 & 3 & 5 & 7 & 10 & 12 \\\\\n2 & 2 & 3 & 5 & 6 & 7 \\\\\n3 & 1 & 2 & 3 & 4 & 5 \\\\\n4 & 1 & 1 & 2 & 3 & 3 \\\\\n5 & 1 & 1 & 1 & 1 & 2 \\\\\n6 & 1 & 1 & 1 & 1 & 1 \\\\"
+  },
+  "values": {
+    "big_exp": {
+      "auxiliary": false,
+      "key": "big_exp",
+      "note": "big = 2^big_exp",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "box_pairs": {
+      "auxiliary": false,
+      "key": "box_pairs",
+      "note": "Pairs checked by the box",
+      "ratio": null,
+      "raw": "150",
+      "tex": "150",
+      "word": "one hundred fifty"
+    },
+    "cheb_A": {
+      "auxiliary": false,
+      "key": "cheb_A",
+      "note": "Chebyshev constant A, 7 places",
+      "ratio": null,
+      "raw": "0.9212920",
+      "tex": "0.9212920",
+      "word": null
+    },
+    "cheb_A_lean": {
+      "auxiliary": false,
+      "key": "cheb_A_lean",
+      "note": "Truncation of A used in Chebyshev.lean",
+      "ratio": null,
+      "raw": "0.921292",
+      "tex": "0.921292",
+      "word": null
+    },
+    "cheb_A_upper": {
+      "auxiliary": false,
+      "key": "cheb_A_upper",
+      "note": "Chebyshev upper constant 6A/5",
+      "ratio": null,
+      "raw": "1.10555",
+      "tex": "1.10555",
+      "word": null
+    },
+    "cheb_hi_100": {
+      "auxiliary": false,
+      "key": "cheb_hi_100",
+      "note": "Lean constant of pi_upper_exp100",
+      "ratio": null,
+      "raw": "1.122",
+      "tex": "1.122",
+      "word": null
+    },
+    "cheb_hi_8": {
+      "auxiliary": false,
+      "key": "cheb_hi_8",
+      "note": "Lean constant of pi_upper_1e8",
+      "ratio": null,
+      "raw": "1.203",
+      "tex": "1.203",
+      "word": null
+    },
+    "cheb_hi_d0": {
+      "auxiliary": false,
+      "key": "cheb_hi_d0",
+      "note": "Lean constant of pi_upper_524288",
+      "ratio": null,
+      "raw": "1.268",
+      "tex": "1.268",
+      "word": null
+    },
+    "cheb_lo_8": {
+      "auxiliary": false,
+      "key": "cheb_lo_8",
+      "note": "Lean constant of pi_lower_1e8",
+      "ratio": null,
+      "raw": "0.921",
+      "tex": "0.921",
+      "word": null
+    },
+    "cheb_lo_d0": {
+      "auxiliary": false,
+      "key": "cheb_lo_d0",
+      "note": "Lean constant of pi_lower_524288",
+      "ratio": null,
+      "raw": "0.916",
+      "tex": "0.916",
+      "word": null
+    },
+    "d0": {
+      "auxiliary": false,
+      "key": "d0",
+      "note": "D0 from PrimeSieve.lean",
+      "ratio": null,
+      "raw": "524288",
+      "tex": "524{,}288",
+      "word": "five hundred twenty-four thousand two hundred eighty-eight"
+    },
+    "d0_exp": {
+      "auxiliary": false,
+      "key": "d0_exp",
+      "note": "D0 = 2^d0_exp",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "fc_k": {
+      "auxiliary": false,
+      "key": "fc_k",
+      "note": "input_param: k of the share panel",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "fc_mult": {
+      "auxiliary": false,
+      "key": "fc_mult",
+      "note": "input_param: n = 2^k R",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "fc_r_hi": {
+      "auxiliary": false,
+      "key": "fc_r_hi",
+      "note": "input_param: largest R",
+      "ratio": null,
+      "raw": "128",
+      "tex": "128",
+      "word": "one hundred twenty-eight"
+    },
+    "fc_r_lo": {
+      "auxiliary": false,
+      "key": "fc_r_lo",
+      "note": "input_param: smallest R",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "fc_z_min_pct": {
+      "auxiliary": false,
+      "key": "fc_z_min_pct",
+      "note": "floor of min Z share in percent",
+      "ratio": null,
+      "raw": "84",
+      "tex": "84",
+      "word": "eighty-four"
+    },
+    "grid_chi_max": {
+      "auxiliary": false,
+      "key": "grid_chi_max",
+      "note": "chi(G(grid_n, 0))",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "grid_cols": {
+      "auxiliary": false,
+      "key": "grid_cols",
+      "note": "Columns of the printed grid table",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "grid_edges": {
+      "auxiliary": false,
+      "key": "grid_edges",
+      "note": "Edges across all grid graphs",
+      "ratio": null,
+      "raw": "43680",
+      "tex": "43{,}680",
+      "word": "forty-three thousand six hundred eighty"
+    },
+    "grid_k": {
+      "auxiliary": false,
+      "key": "grid_k",
+      "note": "input_param: largest k in exact grid",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "grid_mismatches": {
+      "auxiliary": false,
+      "key": "grid_mismatches",
+      "note": "Mismatches with the closed form",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "grid_n": {
+      "auxiliary": false,
+      "key": "grid_n",
+      "note": "input_param: largest n in exact grid",
+      "ratio": null,
+      "raw": "64",
+      "tex": "64",
+      "word": "sixty-four"
+    },
+    "grid_pairs": {
+      "auxiliary": false,
+      "key": "grid_pairs",
+      "note": "(n, k) pairs solved exactly",
+      "ratio": null,
+      "raw": "448",
+      "tex": "448",
+      "word": "four hundred forty-eight"
+    },
+    "hc_bins1": {
+      "auxiliary": false,
+      "key": "hc_bins1",
+      "note": "Bins, block 1",
+      "ratio": null,
+      "raw": "360",
+      "tex": "360",
+      "word": "three hundred sixty"
+    },
+    "hc_bins2": {
+      "auxiliary": false,
+      "key": "hc_bins2",
+      "note": "Bins, block 2",
+      "ratio": null,
+      "raw": "252",
+      "tex": "252",
+      "word": "two hundred fifty-two"
+    },
+    "hc_g1": {
+      "auxiliary": false,
+      "key": "hc_g1",
+      "note": "Bins per octave, block 1",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "hc_g2": {
+      "auxiliary": false,
+      "key": "hc_g2",
+      "note": "Bins per octave, block 2",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "hc_hi1": {
+      "auxiliary": false,
+      "key": "hc_hi1",
+      "note": "log2 end, block 1",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "hc_hi2": {
+      "auxiliary": false,
+      "key": "hc_hi2",
+      "note": "log2 end, block 2 = Regime 5 start",
+      "ratio": null,
+      "raw": "48",
+      "tex": "48",
+      "word": "forty-eight"
+    },
+    "hc_lo1": {
+      "auxiliary": false,
+      "key": "hc_lo1",
+      "note": "log2 start, block 1",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "hc_lo2": {
+      "auxiliary": false,
+      "key": "hc_lo2",
+      "note": "log2 start, block 2",
+      "ratio": null,
+      "raw": "27",
+      "tex": "27",
+      "word": "twenty-seven"
+    },
+    "hc_n": {
+      "auxiliary": false,
+      "key": "hc_n",
+      "note": "Histogram certificates",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "hc_scale": {
+      "auxiliary": false,
+      "key": "hc_scale",
+      "note": "Fixed-point scale of the power tables",
+      "ratio": null,
+      "raw": "100000",
+      "tex": "100{,}000",
+      "word": "one hundred thousand"
+    },
+    "lean_axioms": {
+      "auxiliary": false,
+      "key": "lean_axioms",
+      "note": "Standard axioms",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "lean_comparator": {
+      "auxiliary": false,
+      "key": "lean_comparator",
+      "note": "Comparator items checked against Challenge.lean",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "lean_decls": {
+      "auxiliary": false,
+      "key": "lean_decls",
+      "note": "Audited declarations in axioms.out",
+      "ratio": null,
+      "raw": "164",
+      "tex": "164",
+      "word": "one hundred sixty-four"
+    },
+    "lean_files": {
+      "auxiliary": false,
+      "key": "lean_files",
+      "note": "Lean source files in the bundle",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "lean_frozen_ratio": {
+      "auxiliary": false,
+      "key": "lean_frozen_ratio",
+      "note": "Frozen theorems kernel-checked",
+      "ratio": "6/6",
+      "raw": "6/6",
+      "tex": "6/6",
+      "word": null
+    },
+    "lean_lines": {
+      "auxiliary": false,
+      "key": "lean_lines",
+      "note": "Lines across all Lean files",
+      "ratio": null,
+      "raw": "13360",
+      "tex": "13{,}360",
+      "word": "thirteen thousand three hundred sixty"
+    },
+    "lean_mismatches": {
+      "auxiliary": false,
+      "key": "lean_mismatches",
+      "note": "Comparator mismatches",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "lean_negative": {
+      "auxiliary": false,
+      "key": "lean_negative",
+      "note": "Negative definition tests",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "lean_nonvacuous": {
+      "auxiliary": false,
+      "key": "lean_nonvacuous",
+      "note": "Hypothesis-satisfiability witnesses",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "lean_pinned": {
+      "auxiliary": false,
+      "key": "lean_pinned",
+      "note": "Files whose SHA-256 matches the kernel receipt",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "lean_positive": {
+      "auxiliary": false,
+      "key": "lean_positive",
+      "note": "Positive definition tests",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "lean_sanity": {
+      "auxiliary": false,
+      "key": "lean_sanity",
+      "note": "Sanity.lean theorems",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "lean_sorry": {
+      "auxiliary": false,
+      "key": "lean_sorry",
+      "note": "sorry occurrences in proofs",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "nc_cut_list": {
+      "auxiliary": false,
+      "key": "nc_cut_list",
+      "note": "Cut ratios",
+      "ratio": null,
+      "raw": "3/2, 2/1, 5/2, 3/1, 4/1, 5/1, 6/1, 8/1, 12/1, 16/1, 24/1, 32/1, 64/1, 128/1, 256/1, 512/1",
+      "tex": "\\frac{3}{2},\\; 2,\\; \\frac{5}{2},\\; 3,\\; 4,\\; 5,\\; 6,\\; 8,\\; 12,\\; 16,\\; 24,\\; 32,\\; 64,\\; 128,\\; 256,\\; 512",
+      "word": null
+    },
+    "nc_cut_max": {
+      "auxiliary": false,
+      "key": "nc_cut_max",
+      "note": "Largest cut ratio",
+      "ratio": null,
+      "raw": "512",
+      "tex": "512",
+      "word": "five hundred twelve"
+    },
+    "nc_cuts": {
+      "auxiliary": false,
+      "key": "nc_cuts",
+      "note": "Cut ratios",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "nc_endpoints_1": {
+      "auxiliary": false,
+      "key": "nc_endpoints_1",
+      "note": "Interval endpoints (row 1)",
+      "ratio": null,
+      "raw": "211, 235, 259, 288, 340, 385, 439, 528, 646, 811",
+      "tex": "211, 235, 259, 288, 340, 385, 439, 528, 646, 811",
+      "word": null
+    },
+    "nc_endpoints_2": {
+      "auxiliary": false,
+      "key": "nc_endpoints_2",
+      "note": "Interval endpoints (row 2)",
+      "ratio": null,
+      "raw": "1009, 1288, 1663, 2224, 2995, 4078, 5641, 7909, 8192",
+      "tex": "1009, 1288, 1663, 2224, 2995, 4078, 5641, 7909, 8192",
+      "word": null
+    },
+    "nc_first_hi": {
+      "auxiliary": false,
+      "key": "nc_first_hi",
+      "note": "Y of interval 1",
+      "ratio": null,
+      "raw": "235",
+      "tex": "235",
+      "word": "two hundred thirty-five"
+    },
+    "nc_hi": {
+      "auxiliary": false,
+      "key": "nc_hi",
+      "note": "Top of Regime 3",
+      "ratio": null,
+      "raw": "8192",
+      "tex": "8192",
+      "word": "eight thousand one hundred ninety-two"
+    },
+    "nc_hi_exp": {
+      "auxiliary": false,
+      "key": "nc_hi_exp",
+      "note": "nc_hi = 2^nc_hi_exp",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "nc_last_lo": {
+      "auxiliary": false,
+      "key": "nc_last_lo",
+      "note": "X of the last interval",
+      "ratio": null,
+      "raw": "7909",
+      "tex": "7909",
+      "word": "seven thousand nine hundred nine"
+    },
+    "nc_n": {
+      "auxiliary": false,
+      "key": "nc_n",
+      "note": "Nested intervals",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "nc_nodes_total": {
+      "auxiliary": false,
+      "key": "nc_nodes_total",
+      "note": "Multiset nodes visited",
+      "ratio": null,
+      "raw": "5342",
+      "tex": "5342",
+      "word": "five thousand three hundred forty-two"
+    },
+    "nc_stretch_first": {
+      "auxiliary": false,
+      "key": "nc_stretch_first",
+      "note": "Y/X of interval 1",
+      "ratio": null,
+      "raw": "1.11",
+      "tex": "1.11",
+      "word": null
+    },
+    "nc_stretch_max": {
+      "auxiliary": false,
+      "key": "nc_stretch_max",
+      "note": "Largest Y/X among the first 17 intervals",
+      "ratio": null,
+      "raw": "1.40",
+      "tex": "1.40",
+      "word": null
+    },
+    "nc_stretch_max_hi": {
+      "auxiliary": false,
+      "key": "nc_stretch_max_hi",
+      "note": "Y at max stretch",
+      "ratio": null,
+      "raw": "7909",
+      "tex": "7909",
+      "word": "seven thousand nine hundred nine"
+    },
+    "nc_stretch_max_lo": {
+      "auxiliary": false,
+      "key": "nc_stretch_max_lo",
+      "note": "X at max stretch",
+      "ratio": null,
+      "raw": "5641",
+      "tex": "5641",
+      "word": "five thousand six hundred forty-one"
+    },
+    "nc_surplus_max": {
+      "auxiliary": false,
+      "key": "nc_surplus_max",
+      "note": "Maximum Hall surplus",
+      "ratio": null,
+      "raw": "233",
+      "tex": "233",
+      "word": "two hundred thirty-three"
+    },
+    "nc_surplus_min": {
+      "auxiliary": false,
+      "key": "nc_surplus_min",
+      "note": "Minimum Hall surplus",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "pi_big": {
+      "auxiliary": false,
+      "key": "pi_big",
+      "note": "pi(big)",
+      "ratio": null,
+      "raw": "1077871",
+      "tex": "1{,}077{,}871",
+      "word": null
+    },
+    "pi_d0": {
+      "auxiliary": false,
+      "key": "pi_d0",
+      "note": "pi(D0)",
+      "ratio": null,
+      "raw": "43390",
+      "tex": "43{,}390",
+      "word": "forty-three thousand three hundred ninety"
+    },
+    "pi_nc_hi": {
+      "auxiliary": false,
+      "key": "pi_nc_hi",
+      "note": "pi(8192)",
+      "ratio": null,
+      "raw": "1028",
+      "tex": "1028",
+      "word": "one thousand twenty-eight"
+    },
+    "pi_nc_last_lo": {
+      "auxiliary": false,
+      "key": "pi_nc_last_lo",
+      "note": "pi(X) of the last interval",
+      "ratio": null,
+      "raw": "999",
+      "tex": "999",
+      "word": "nine hundred ninety-nine"
+    },
+    "pi_plat_qmax": {
+      "auxiliary": false,
+      "key": "pi_plat_qmax",
+      "note": "pi(211)",
+      "ratio": null,
+      "raw": "47",
+      "tex": "47",
+      "word": "forty-seven"
+    },
+    "plat_brute": {
+      "auxiliary": false,
+      "key": "plat_brute",
+      "note": "Certificates whose vertex set was brute-forced",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "plat_brute_limit": {
+      "auxiliary": false,
+      "key": "plat_brute_limit",
+      "note": "input_param: brute-force order limit",
+      "ratio": null,
+      "raw": "1024",
+      "tex": "1024",
+      "word": "one thousand twenty-four"
+    },
+    "plat_k_qmax": {
+      "auxiliary": false,
+      "key": "plat_k_qmax",
+      "note": "K_q at the largest plateau prime",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "plat_kmax": {
+      "auxiliary": false,
+      "key": "plat_kmax",
+      "note": "max K_q",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "plat_kmax_q": {
+      "auxiliary": false,
+      "key": "plat_kmax_q",
+      "note": "prime attaining max K_q",
+      "ratio": null,
+      "raw": "197",
+      "tex": "197",
+      "word": "one hundred ninety-seven"
+    },
+    "plat_kmax_qs": {
+      "auxiliary": false,
+      "key": "plat_kmax_qs",
+      "note": "all primes attaining max K_q",
+      "ratio": null,
+      "raw": "197, 199, 211",
+      "tex": "197, 199, 211",
+      "word": null
+    },
+    "plat_n": {
+      "auxiliary": false,
+      "key": "plat_n",
+      "note": "Plateau certificates",
+      "ratio": null,
+      "raw": "46",
+      "tex": "46",
+      "word": "forty-six"
+    },
+    "plat_nmax": {
+      "auxiliary": false,
+      "key": "plat_nmax",
+      "note": "largest plateau order 2^K q - 1",
+      "ratio": null,
+      "raw": "3457023",
+      "tex": "3{,}457{,}023",
+      "word": null
+    },
+    "plat_palette_max": {
+      "auxiliary": false,
+      "key": "plat_palette_max",
+      "note": "largest plateau palette pi(q - 1) + 1",
+      "ratio": null,
+      "raw": "47",
+      "tex": "47",
+      "word": "forty-seven"
+    },
+    "plat_qmax": {
+      "auxiliary": false,
+      "key": "plat_qmax",
+      "note": "Largest plateau prime = R2 bound",
+      "ratio": null,
+      "raw": "211",
+      "tex": "211",
+      "word": "two hundred eleven"
+    },
+    "plat_qmin": {
+      "auxiliary": false,
+      "key": "plat_qmin",
+      "note": "Smallest plateau prime",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "plat_size_max": {
+      "auxiliary": false,
+      "key": "plat_size_max",
+      "note": "max nonisolated count",
+      "ratio": null,
+      "raw": "934",
+      "tex": "934",
+      "word": "nine hundred thirty-four"
+    },
+    "plat_size_sum": {
+      "auxiliary": false,
+      "key": "plat_size_sum",
+      "note": "total nonisolated vertices",
+      "ratio": null,
+      "raw": "17952",
+      "tex": "17{,}952",
+      "word": "seventeen thousand nine hundred fifty-two"
+    },
+    "psi_hi_add": {
+      "auxiliary": false,
+      "key": "psi_hi_add",
+      "note": "additive constant",
+      "ratio": null,
+      "raw": "30",
+      "tex": "30",
+      "word": "thirty"
+    },
+    "psi_hi_c": {
+      "auxiliary": false,
+      "key": "psi_hi_c",
+      "note": "psi upper slope",
+      "ratio": null,
+      "raw": "1.10556",
+      "tex": "1.10556",
+      "word": null
+    },
+    "psi_hi_log": {
+      "auxiliary": false,
+      "key": "psi_hi_log",
+      "note": "log^2 coefficient",
+      "ratio": null,
+      "raw": "1.40",
+      "tex": "1.40",
+      "word": null
+    },
+    "psi_lo_add": {
+      "auxiliary": false,
+      "key": "psi_lo_add",
+      "note": "additive constant",
+      "ratio": null,
+      "raw": "5.8",
+      "tex": "5.8",
+      "word": null
+    },
+    "psi_lo_from": {
+      "auxiliary": false,
+      "key": "psi_lo_from",
+      "note": "psi lower bound from x",
+      "ratio": null,
+      "raw": "30",
+      "tex": "30",
+      "word": "thirty"
+    },
+    "psi_lo_log": {
+      "auxiliary": false,
+      "key": "psi_lo_log",
+      "note": "log coefficient",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "r5_B": {
+      "auxiliary": false,
+      "key": "r5_B",
+      "note": "Regime 5 B",
+      "ratio": null,
+      "raw": "0.920",
+      "tex": "0.920",
+      "word": null
+    },
+    "r5_C": {
+      "auxiliary": false,
+      "key": "r5_C",
+      "note": "Regime 5 C",
+      "ratio": null,
+      "raw": "0.319",
+      "tex": "0.319",
+      "word": null
+    },
+    "r5_G": {
+      "auxiliary": false,
+      "key": "r5_G",
+      "note": "Regime 5 G",
+      "ratio": null,
+      "raw": "0.822",
+      "tex": "0.822",
+      "word": null
+    },
+    "r5_L0": {
+      "auxiliary": false,
+      "key": "r5_L0",
+      "note": "48 log 2 rounded down",
+      "ratio": null,
+      "raw": "33.27",
+      "tex": "33.27",
+      "word": null
+    },
+    "r5_beta": {
+      "auxiliary": false,
+      "key": "r5_beta",
+      "note": "Regime 5 beta",
+      "ratio": null,
+      "raw": "0.002",
+      "tex": "0.002",
+      "word": null
+    },
+    "r5_core_sum": {
+      "auxiliary": false,
+      "key": "r5_core_sum",
+      "note": "core threshold sum",
+      "ratio": null,
+      "raw": "0.319",
+      "tex": "0.319",
+      "word": null
+    },
+    "r5_e48": {
+      "auxiliary": false,
+      "key": "r5_e48",
+      "note": "Regime 5 starts at 2^e48",
+      "ratio": null,
+      "raw": "48",
+      "tex": "48",
+      "word": "forty-eight"
+    },
+    "r5_hall_big": {
+      "auxiliary": false,
+      "key": "r5_hall_big",
+      "note": "bulk Hall sum",
+      "ratio": null,
+      "raw": "0.919",
+      "tex": "0.919",
+      "word": null
+    },
+    "r5_hall_small": {
+      "auxiliary": false,
+      "key": "r5_hall_small",
+      "note": "small-V Hall sum",
+      "ratio": null,
+      "raw": "0.828",
+      "tex": "0.828",
+      "word": null
+    },
+    "r5_heavy": {
+      "auxiliary": false,
+      "key": "r5_heavy",
+      "note": "Regime 5 heavy",
+      "ratio": null,
+      "raw": "0.600",
+      "tex": "0.600",
+      "word": null
+    },
+    "r5_light": {
+      "auxiliary": false,
+      "key": "r5_light",
+      "note": "Regime 5 light",
+      "ratio": null,
+      "raw": "0.003",
+      "tex": "0.003",
+      "word": null
+    },
+    "r5_light_sum": {
+      "auxiliary": false,
+      "key": "r5_light_sum",
+      "note": "light threshold sum",
+      "ratio": null,
+      "raw": "0.821",
+      "tex": "0.821",
+      "word": null
+    },
+    "r5_log14": {
+      "auxiliary": false,
+      "key": "r5_log14",
+      "note": "Regime 5 log14",
+      "ratio": null,
+      "raw": "0.958",
+      "tex": "0.958",
+      "word": null
+    },
+    "r5_log23": {
+      "auxiliary": false,
+      "key": "r5_log23",
+      "note": "Regime 5 log23",
+      "ratio": null,
+      "raw": "0.984",
+      "tex": "0.984",
+      "word": null
+    },
+    "r5_margin_C": {
+      "auxiliary": false,
+      "key": "r5_margin_C",
+      "note": "B - C in units of R/L",
+      "ratio": null,
+      "raw": "0.601",
+      "tex": "0.601",
+      "word": null
+    },
+    "r5_margin_G": {
+      "auxiliary": false,
+      "key": "r5_margin_G",
+      "note": "B - G in units of R/L",
+      "ratio": null,
+      "raw": "0.098",
+      "tex": "0.098",
+      "word": null
+    },
+    "r5_p14": {
+      "auxiliary": false,
+      "key": "r5_p14",
+      "note": "Regime 5 p14",
+      "ratio": null,
+      "raw": "0.314",
+      "tex": "0.314",
+      "word": null
+    },
+    "r5_p23": {
+      "auxiliary": false,
+      "key": "r5_p23",
+      "note": "Regime 5 p23",
+      "ratio": null,
+      "raw": "0.816",
+      "tex": "0.816",
+      "word": null
+    },
+    "r5_pi_hi": {
+      "auxiliary": false,
+      "key": "r5_pi_hi",
+      "note": "Regime 5 pi_hi",
+      "ratio": null,
+      "raw": "1.203",
+      "tex": "1.203",
+      "word": null
+    },
+    "r5_pi_lo": {
+      "auxiliary": false,
+      "key": "r5_pi_lo",
+      "note": "Regime 5 pi_lo",
+      "ratio": null,
+      "raw": "0.921",
+      "tex": "0.921",
+      "word": null
+    },
+    "r5_smallV": {
+      "auxiliary": false,
+      "key": "r5_smallV",
+      "note": "Regime 5 smallV",
+      "ratio": null,
+      "raw": "0.006",
+      "tex": "0.006",
+      "word": null
+    },
+    "ratio_max": {
+      "auxiliary": false,
+      "key": "ratio_max",
+      "note": "ceil of max pi(x) log x / x on [D0, big]",
+      "ratio": null,
+      "raw": "1.0902",
+      "tex": "1.0902",
+      "word": null
+    },
+    "ratio_min": {
+      "auxiliary": false,
+      "key": "ratio_min",
+      "note": "floor of min pi(x) log x / x on [D0, big]",
+      "ratio": null,
+      "raw": "1.0687",
+      "tex": "1.0687",
+      "word": null
+    },
+    "sieve_max_prime": {
+      "auxiliary": false,
+      "key": "sieve_max_prime",
+      "note": "Largest odd prime <= sqrt D0",
+      "ratio": null,
+      "raw": "719",
+      "tex": "719",
+      "word": "seven hundred nineteen"
+    },
+    "sieve_odd_primes": {
+      "auxiliary": false,
+      "key": "sieve_odd_primes",
+      "note": "Odd primes <= sqrt D0",
+      "ratio": null,
+      "raw": "127",
+      "tex": "127",
+      "word": "one hundred twenty-seven"
+    },
+    "small_v_list": {
+      "auxiliary": false,
+      "key": "small_v_list",
+      "note": "The small prefixes",
+      "ratio": null,
+      "raw": "[(3,), (3, 3), (3, 3, 3), (3, 5), (5,), (7,)]",
+      "tex": "\\{3\\},\\; \\{5\\},\\; \\{7\\},\\; \\{3, 3\\},\\; \\{3, 5\\},\\; \\{3, 3, 3\\}",
+      "word": null
+    },
+    "small_v_n": {
+      "auxiliary": false,
+      "key": "small_v_n",
+      "note": "Heavy prefixes with V < 4",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "sqrt_d0_ceil": {
+      "auxiliary": false,
+      "key": "sqrt_d0_ceil",
+      "note": "isqrt(D0) + 1",
+      "ratio": null,
+      "raw": "725",
+      "tex": "725",
+      "word": "seven hundred twenty-five"
+    },
+    "tail_blocks": {
+      "auxiliary": false,
+      "key": "tail_blocks",
+      "note": "Geometric piFast blocks up to D0",
+      "ratio": null,
+      "raw": "44",
+      "tex": "44",
+      "word": "forty-four"
+    },
+    "tail_mid_cut": {
+      "auxiliary": false,
+      "key": "tail_mid_cut",
+      "note": "Second cutoff",
+      "ratio": null,
+      "raw": "10000",
+      "tex": "10{,}000",
+      "word": "ten thousand"
+    },
+    "tail_n_bounds": {
+      "auxiliary": false,
+      "key": "tail_n_bounds",
+      "note": "Certified finite bounds",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "tail_scan_cut": {
+      "auxiliary": false,
+      "key": "tail_scan_cut",
+      "note": "Prime-by-prime scan cutoff",
+      "ratio": null,
+      "raw": "2000",
+      "tex": "2000",
+      "word": "two thousand"
+    },
+    "tail_scan_primes": {
+      "auxiliary": false,
+      "key": "tail_scan_primes",
+      "note": "Odd primes in [3, scan_cut]",
+      "ratio": null,
+      "raw": "302",
+      "tex": "302",
+      "word": "three hundred two"
+    },
+    "tb_f1_d0": {
+      "auxiliary": false,
+      "key": "tb_f1_d0",
+      "note": "Lean bound",
+      "ratio": null,
+      "raw": "225",
+      "tex": "225",
+      "word": "two hundred twenty-five"
+    },
+    "tb_f34_d0": {
+      "auxiliary": false,
+      "key": "tb_f34_d0",
+      "note": "Lean bound",
+      "ratio": null,
+      "raw": "6000000000",
+      "tex": "6 \\times 10^{9}",
+      "word": null
+    },
+    "tb_s34_10k": {
+      "auxiliary": false,
+      "key": "tb_s34_10k",
+      "note": "Lean bound",
+      "ratio": null,
+      "raw": "151",
+      "tex": "151",
+      "word": "one hundred fifty-one"
+    },
+    "tb_s34_2k": {
+      "auxiliary": false,
+      "key": "tb_s34_2k",
+      "note": "Lean bound",
+      "ratio": null,
+      "raw": "37",
+      "tex": "37",
+      "word": "thirty-seven"
+    },
+    "tb_tail_10k": {
+      "auxiliary": false,
+      "key": "tb_tail_10k",
+      "note": "Lean bound",
+      "ratio": null,
+      "raw": "0.0015",
+      "tex": "0.0015",
+      "word": null
+    },
+    "tb_tail_2k": {
+      "auxiliary": false,
+      "key": "tb_tail_2k",
+      "note": "Lean bound",
+      "ratio": null,
+      "raw": "0.006",
+      "tex": "0.006",
+      "word": null
+    },
+    "tv_f1_d0": {
+      "auxiliary": false,
+      "key": "tv_f1_d0",
+      "note": "computed F1(D0)",
+      "ratio": null,
+      "raw": "208.41",
+      "tex": "208.41",
+      "word": null
+    },
+    "tv_f34_d0": {
+      "auxiliary": false,
+      "key": "tv_f34_d0",
+      "note": "computed F34(D0)",
+      "ratio": null,
+      "raw": "2.28e+09",
+      "tex": "2.28 \\times 10^{9}",
+      "word": null
+    },
+    "tv_s34_10k": {
+      "auxiliary": false,
+      "key": "tv_s34_10k",
+      "note": "computed S34(10000)",
+      "ratio": null,
+      "raw": "124.63",
+      "tex": "124.63",
+      "word": null
+    },
+    "tv_s34_2k": {
+      "auxiliary": false,
+      "key": "tv_s34_2k",
+      "note": "computed S34(2000)",
+      "ratio": null,
+      "raw": "36.43",
+      "tex": "36.43",
+      "word": null
+    },
+    "tv_tail_10k": {
+      "auxiliary": false,
+      "key": "tv_tail_10k",
+      "note": "computed tail",
+      "ratio": null,
+      "raw": "0.00119",
+      "tex": "0.00119",
+      "word": null
+    },
+    "tv_tail_2k": {
+      "auxiliary": false,
+      "key": "tv_tail_2k",
+      "note": "computed tail",
+      "ratio": null,
+      "raw": "0.00511",
+      "tex": "0.00511",
+      "word": null
+    }
+  }
+}

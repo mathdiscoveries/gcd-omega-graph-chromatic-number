@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GcdOmegaGraphChromaticNumber.chromaticNumber_eq",
+    "GcdOmegaGraphChromaticNumber.coprimeColour_proper",
+    "GcdOmegaGraphChromaticNumber.small_ratio",
+    "GcdOmegaGraphChromaticNumber.scaled_clique",
+    "GcdOmegaGraphChromaticNumber.chromaticNumber_lower",
+    "GcdOmegaGraphChromaticNumber.plateau_scaling"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
