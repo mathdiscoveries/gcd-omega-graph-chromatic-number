@@ -29,6 +29,12 @@ lake build
 - **J. B. Rosser and L. Schoenfeld**, *"Approximate formulas for some functions of prime numbers"* ([doi:10.1215/ijm/1255631807](https://doi.org/10.1215/ijm/1255631807), *Illinois Journal of Mathematics* 6 (1962), no. 1, 64–94) — Primary scan pp. 69–70 inspected (Theorem 1, Corollary 1, Corollary 1 to Theorem 8); historical prime-counting bounds completely replaced in this formalization by pure-kernel Chebyshev bounds.
 - **N. Frantzikinakis, O. Klurman, and J. Moreira**, *"Partition regularity of Pythagorean pairs"* ([arXiv:2309.10636](https://arxiv.org/abs/2309.10636), *Forum Math. Pi* 13 (2025), e5) — Inspected in the shared initial prior-work search log while screening unrelated arithmetic-colouring candidates; does not address gcd-Omega graphs.
 - **R. Xiao**, *"Quantitative lower bound for Pythagorean pairs in boxes of prime powers"* ([arXiv:2610.20311](https://arxiv.org/abs/2610.20311), preprint, 2026) — Inspected in the shared initial prior-work search log while screening unrelated arithmetic-colouring candidates; does not address gcd-Omega graphs.
+- Zhicheng Du, Wenji Xi, Zhuo Deng, Lan Ma, "Prime Certificates for Exact Vertex-Coprime Ramsey Numbers" ([arXiv:2605.26815](https://arxiv.org/abs/2605.26815)).
+- Jing Zhang, Yuan Li, "Uniformly Prime Graphs: A Comprehensive Study" ([arXiv:2612.00979](https://arxiv.org/abs/2612.00979)).
+- Bilal Ahmad Rather, Hilal A. Ganie, "On some structural properties of a divisor graph" ([doi:10.1051/ro/2025030](https://doi.org/10.1051/ro/2025030)).
+- Sanjoy Kalita, "On the graphical representation of an integer" ([doi:10.1142/s2811007226500185](https://doi.org/10.1142/s2811007226500185)).
+- Mohamed Rilwan N, Mohamed Sameema M, Roobin Oli A, "Non-Coprime Graph of Integers" ([doi:10.14445/22315373/ijmtt-v66i2p513](https://doi.org/10.14445/22315373/ijmtt-v66i2p513)).
+- Mohamed Jorf, Brahim Boudine, Lahcen Oukhtite, "Coprime divisors graphs and their coloring parameters" ([doi:10.47443/dml.2024.045](https://doi.org/10.47443/dml.2024.045)).
 
 ## Provenance and Review Status
 

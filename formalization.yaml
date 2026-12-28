@@ -165,6 +165,69 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Inspected in the shared initial prior-work search log while screening unrelated arithmetic-colouring candidates; does not address gcd-Omega graphs."
+  - title: "Prime Certificates for Exact Vertex-Coprime Ramsey Numbers"
+    authors:
+      - "Zhicheng Du"
+      - "Wenji Xi"
+      - "Zhuo Deng"
+      - "Lan Ma"
+    id: "arXiv:2605.26815"
+    type: paper
+    location: "https://arxiv.org/abs/2605.26815"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Uniformly Prime Graphs: A Comprehensive Study"
+    authors:
+      - "Jing Zhang"
+      - "Yuan Li"
+    id: "arXiv:2612.00979"
+    type: paper
+    location: "https://arxiv.org/abs/2612.00979"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "On some structural properties of a divisor graph"
+    authors:
+      - "Bilal Ahmad Rather"
+      - "Hilal A. Ganie"
+    id: "doi:10.1051/ro/2025030"
+    type: paper
+    location: "https://doi.org/10.1051/ro/2025030"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "On the graphical representation of an integer"
+    authors:
+      - "Sanjoy Kalita"
+    id: "doi:10.1142/s2811007226500185"
+    type: paper
+    location: "https://doi.org/10.1142/s2811007226500185"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Non-Coprime Graph of Integers"
+    authors:
+      - "Mohamed Rilwan N"
+      - "Mohamed Sameema M"
+      - "Roobin Oli A"
+    id: "doi:10.14445/22315373/ijmtt-v66i2p513"
+    type: paper
+    location: "https://doi.org/10.14445/22315373/ijmtt-v66i2p513"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Coprime divisors graphs and their coloring parameters"
+    authors:
+      - "Mohamed Jorf"
+      - "Brahim Boudine"
+      - "Lahcen Oukhtite"
+    id: "doi:10.47443/dml.2024.045"
+    type: paper
+    location: "https://doi.org/10.47443/dml.2024.045"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
 
 related_formalizations: []
 
