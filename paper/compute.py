@@ -22,6 +22,7 @@ What it computes, each from first principles:
     rational bracket of Chebyshev's constant, and the observed ratio
     pi(x) log x / x on [D0, 2^24] against the Lean constants;
   * the four-class vertex shares at k = 4;
+  * the clique number for omega(gcd(x, y)) = 1 (distinct primes) at n = 8;
   * the Lean census: files, lines, axioms, Sanity tests, comparator items.
 """
 
@@ -140,6 +141,19 @@ def exact_chi(n, k):
     assert all(col[x] != col[y] for x in verts for y in nbr[x])
     edges = sum(len(s) for s in nbr.values()) // 2
     return w, edges
+
+
+def distinct_prime_clique(n, k):
+    """Clique number for gcd(x, y) with exactly k distinct prime factors."""
+    def omega(m):
+        return sum(m % p == 0 and big_omega(p) == 1 for p in range(2, m + 1))
+
+    verts = list(range(1, n + 1))
+    nbr = {
+        x: {y for y in verts if y != x and omega(math.gcd(x, y)) == k}
+        for x in verts
+    }
+    return max_clique(nbr, verts)
 
 
 # --------------------------------------------------------------------------
@@ -442,7 +456,7 @@ def regime5_ledger():
     # pi(2R/3) and pi(R/4) through the 10^8 upper bound
     assert c['pi_hi'] * 2 / (3 * c['log23']) <= c['p23']
     assert c['pi_hi'] / (4 * c['log14']) <= c['p14']
-    # light and core thresholds sit under G and C
+    # light colours sit under G, neighbour colours for V >= 4 under C
     c['light_sum'] = c['beta'] + c['p23'] + c['light']
     c['core_sum'] = c['beta'] + c['p14'] + c['light']
     assert c['light_sum'] <= c['G'] and c['core_sum'] <= c['C']
@@ -620,7 +634,8 @@ def lean_census():
 def run_python_box():
     """The Section 1 Python box, line for line, wrapped in a function.
 
-    Only the counter `checked` is added. The box asserts on any failure.
+    Only the two counters are added: all pairs, and the pairs on which the
+    box tests the clique S(n, k). The box asserts on any failure.
     """
     import math
     def omega(m):
@@ -657,12 +672,13 @@ def run_python_box():
             return False
         assert dfs(sorted(adj, key=lambda v: -len(adj[v])))
     N_MAX, K_MAX = 30, 4
-    checked = 0
+    checked = cliques = 0
     for n in range(1, N_MAX + 1):
         for k in range(K_MAX + 1):
             check(n, k)
             checked += 1
-    return checked
+            cliques += n >= 2 << k
+    return checked, cliques
 
 
 # --------------------------------------------------------------------------
@@ -751,9 +767,19 @@ def main():
     e.emit('grid_chi_max', rows[(grid_n, 0)], note='chi(G(grid_n, 0))')
 
     # ---- Python box (Section 1), executed on import ----
-    box_pairs = run_python_box()
+    box_pairs, box_cliques = run_python_box()
     e.check('python_box_runs', box_pairs > 0)
-    e.emit('box_pairs', box_pairs, note='Pairs checked by the box')
+    e.emit('box_pairs', box_pairs, note='Pairs coloured by the box')
+    e.emit('box_clique_pairs', box_cliques,
+           note='Pairs with 2 * 2^k <= n, on which the box tests S(n, k)')
+
+    # ---- Section 6: omega (distinct primes) in place of Omega, k = 1 ----
+    dp_n = 8
+    dp_clique, dp_formula = distinct_prime_clique(dp_n, 1), PI[dp_n // 2] + 1
+    e.check('distinct_primes_formula_fails', dp_clique > dp_formula)
+    e.emit('dp_n', dp_n, note='input_param: n of the distinct-prime example')
+    e.emit('dp_clique', dp_clique, note='Clique number at k = 1')
+    e.emit('dp_formula', dp_formula, note='pi(floor(n / 2)) + 1')
 
     # ---- Regime 2 plateau certificates ----
     pi_of = lambda u: PI[u]  # noqa: E731
@@ -917,8 +943,9 @@ def main():
            note='small-V Hall sum')
     e.emit('r5_hall_big', fixed(led['hall_big'], 3), note='bulk Hall sum')
     e.emit('r5_light_sum', fixed(led['light_sum'], 3),
-           note='light threshold sum')
-    e.emit('r5_core_sum', fixed(led['core_sum'], 3), note='core threshold sum')
+           note='light colour sum')
+    e.emit('r5_core_sum', fixed(led['core_sum'], 3),
+           note='neighbour colour sum for V >= 4')
     e.emit('r5_e48', led['e48'], note='Regime 5 starts at 2^e48')
     e.emit('r5_L0', fixed(led['L0_floor2'], 2), note='48 log 2 rounded down')
     l_cut = re.search(r'have hL_ge : \((\d+\.\d+) : ℝ\) ≤ L',

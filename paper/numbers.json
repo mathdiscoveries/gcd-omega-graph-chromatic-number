@@ -37,6 +37,11 @@
     },
     {
       "detail": "",
+      "name": "distinct_primes_formula_fails",
+      "ok": true
+    },
+    {
+      "detail": "",
       "name": "plateau_first_prime",
       "ok": true
     },
@@ -153,6 +158,11 @@
   ],
   "input_params": [
     {
+      "key": "dp_n",
+      "note": "input_param: n of the distinct-prime example",
+      "raw": "8"
+    },
+    {
       "key": "fc_k",
       "note": "input_param: k of the share panel",
       "raw": "4"
@@ -202,10 +212,19 @@
       "tex": "24",
       "word": "twenty-four"
     },
+    "box_clique_pairs": {
+      "auxiliary": false,
+      "key": "box_clique_pairs",
+      "note": "Pairs with 2 * 2^k <= n, on which the box tests S(n, k)",
+      "ratio": null,
+      "raw": "94",
+      "tex": "94",
+      "word": "ninety-four"
+    },
     "box_pairs": {
       "auxiliary": false,
       "key": "box_pairs",
-      "note": "Pairs checked by the box",
+      "note": "Pairs coloured by the box",
       "ratio": null,
       "raw": "150",
       "tex": "150",
@@ -300,6 +319,33 @@
       "raw": "19",
       "tex": "19",
       "word": "nineteen"
+    },
+    "dp_clique": {
+      "auxiliary": false,
+      "key": "dp_clique",
+      "note": "Clique number at k = 1",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "dp_formula": {
+      "auxiliary": false,
+      "key": "dp_formula",
+      "note": "pi(floor(n / 2)) + 1",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "dp_n": {
+      "auxiliary": false,
+      "key": "dp_n",
+      "note": "input_param: n of the distinct-prime example",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
     },
     "fc_k": {
       "auxiliary": false,
@@ -1033,7 +1079,7 @@
     "r5_core_sum": {
       "auxiliary": false,
       "key": "r5_core_sum",
-      "note": "core threshold sum",
+      "note": "neighbour colour sum for V >= 4",
       "ratio": null,
       "raw": "0.319",
       "tex": "0.319",
@@ -1087,7 +1133,7 @@
     "r5_light_sum": {
       "auxiliary": false,
       "key": "r5_light_sum",
-      "note": "light threshold sum",
+      "note": "light colour sum",
       "ratio": null,
       "raw": "0.821",
       "tex": "0.821",
