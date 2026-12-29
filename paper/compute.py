@@ -272,8 +272,9 @@ def nc_pairs():
 
 
 def nc_check(X, Y, cuts, PI, odd_small):
-    """(minimum Hall surplus, node count) of the Lean checker `checkNC X Y`,
-    which returns true exactly when the surplus is nonnegative."""
+    """(minimum Hall surplus, node count) of the Lean checker `checkNC X Y`.
+    For X <= Y, the case of all calls here, `checkNC X Y` returns true
+    exactly when the surplus is nonnegative. For X > Y it returns false."""
     pi_sq = PI[math.isqrt(Y)]
     beta = pi_sq + 1
     nodes = []
