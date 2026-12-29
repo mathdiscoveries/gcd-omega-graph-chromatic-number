@@ -1099,8 +1099,8 @@ private lemma pi_upper_step_chain_aux {u : ℝ} (hu : 1 < u) :
           theta mid / Real.log u - theta u / Real.log u := sub_div _ _ _
       linarith
 
-/-- Recursive telescoping upper bound along any sorted list of cuts `u :: cuts` ending at `last`:
-`π(⌊last⌋₊) ≤ u + piUpperChain u cuts` (ZERO integrals!). -/
+/-- For `1 < u` and nonempty `cuts` with `u :: cuts` nondecreasing and ending at `last`,
+telescoping gives `π(⌊last⌋₊) ≤ u + piUpperChain u cuts`. -/
 theorem pi_upper_of_cuts {u : ℝ} (hu : 1 < u) {cuts : List ℝ} (hne : cuts ≠ [])
     (hsort : (u :: cuts).Pairwise (· ≤ ·)) :
     (Nat.primeCounting ⌊(u :: cuts).getLast (List.cons_ne_nil u cuts)⌋₊ : ℝ) ≤

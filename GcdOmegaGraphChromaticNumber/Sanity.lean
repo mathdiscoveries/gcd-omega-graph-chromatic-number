@@ -8,11 +8,11 @@ module
 public import GcdOmegaGraphChromaticNumber
 
 /-!
-# Sanity tests and kernel-bound non-vacuity witnesses (`GcdOmegaGraphChromaticNumber.Sanity`)
+# Sanity tests and kernel-bound hypothesis-satisfiability witnesses (`GcdOmegaGraphChromaticNumber.Sanity`)
 
 Affirmative and negative definition tests for every custom core identifier
 (`graph`, `scaledClique`, `coprimeColour`), a planted multiplicity-vs-distinct mutant check,
-and exact kernel-bound non-vacuity witnesses (`∃ ..., True`) for all 6 frozen theorems in
+and exact kernel-bound hypothesis-satisfiability witnesses (`∃ ..., True`) for all 6 frozen theorems in
 `Challenge.lean` / `Graph.lean`.
 
 Attribution: AI systems built and directed by Tyler B. Hughes.
@@ -48,7 +48,8 @@ theorem coprime_edge : (graph 3 0).Adj ⟨1, by decide⟩ ⟨2, by decide⟩ :=
 /-- Negative test: `G(1, 0)` has no self-loop. -/
 theorem no_loop : ¬ (graph 1 0).Adj ⟨0, by decide⟩ ⟨0, by decide⟩ := fun h => h.1 rfl
 
-/-- Affirmative test: `scaledClique 8 1 = {2, 4, 6}` has cardinality `3 = π(4) + 1`. -/
+/-- Labels 2, 4 and 6 correspond to indices 1, 3 and 5 in `Fin 8`.
+This test checks the cardinality of `scaledClique 8 1`. -/
 theorem clique_at_eight : (scaledClique 8 1).card = 3 := by decide
 
 /-- Inclusive prime endpoint test: `scaledClique 6 1` includes `6 = 2 * 3`, matching `π(6 / 2^1) + 1 = 3`. -/
@@ -93,7 +94,7 @@ theorem mutant_omega_vs_distinct_rejected :
     simp
   exact (by decide : (1 : ℕ) ≠ 2) (hcard.symm.trans h.2)
 
-/-! ## Exact kernel-bound non-vacuity witnesses for all 6 frozen theorems -/
+/-! ## Exact kernel-bound hypothesis-satisfiability witnesses for all 6 frozen theorems -/
 
 theorem chromaticNumber_eq_nonvacuous :
     ∃ (n _k : ℕ), ∃ (_hn : 1 ≤ n), True :=

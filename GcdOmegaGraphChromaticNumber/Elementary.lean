@@ -31,7 +31,7 @@ set_option relaxedAutoImplicit false
 
 namespace GcdOmegaGraphChromaticNumber
 
-/-! ## Section 1: Multiplicativity and monotonicity of `Ω(m) = m.primeFactorsList.length` -/
+/-! ## Section 1. Additivity of `Ω` on products and monotonicity under divisibility for positive integers -/
 
 lemma omega_one : (1 : ℕ).primeFactorsList.length = 0 := by simp
 

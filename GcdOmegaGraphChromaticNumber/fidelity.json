@@ -1,102 +1,180 @@
 {
   "schema_version": 2,
-  "target": "GcdOmegaGraphChromaticNumber",
-  "sources_sha256": "eb76f030088788829eb42870ef53ac8ae92b7840ba01907bfc2df809812c2069",
-  "scope": "Statement fidelity of the six compared theorems in Challenge.lean (C, C0, C1, C2a, C2b, C3), its three public definitions, the Sanity.lean witnesses, definition tests and mutant, and the six flagged footguns, against the stated claims; proofs, axioms and the internal proof stages C4 to C9 are not re-verified here.",
-  "external_hypotheses": [],
-  "claims": [
-    {
-      "claim_id": "C",
-      "is_main": true,
-      "lean_theorem": "GcdOmegaGraphChromaticNumber.chromaticNumber_eq",
-      "nonvacuous_witness": "GcdOmegaGraphChromaticNumber.Sanity.chromaticNumber_eq_nonvacuous",
-      "lean_statement_sha256": "b34f1a3ec3ca1a208d841024aeac04974f83348720862a12ec532390273b0290",
-      "informal_statement": "C. The exact chromatic number chi(G(n, k)) = pi(floor(n / 2^k)) + 1 for every positive integer n >= 1 and every nonnegative integer k.",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C0",
-      "is_main": false,
-      "lean_theorem": "GcdOmegaGraphChromaticNumber.coprimeColour_proper",
-      "nonvacuous_witness": "GcdOmegaGraphChromaticNumber.Sanity.coprimeColour_proper_nonvacuous",
-      "lean_statement_sha256": "d44be350f4446c3f19b04e7b390660b73e9ac8cbe067047b8795874ad24a14f4",
-      "informal_statement": "C0. For every n >= 1, coprimeColour uses at most pi(n) + 1 colours (values in {0, ..., pi(n)}) and properly colours the coprime graph G(n, 0).",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C1",
-      "is_main": false,
-      "lean_theorem": "GcdOmegaGraphChromaticNumber.small_ratio",
-      "nonvacuous_witness": "GcdOmegaGraphChromaticNumber.Sanity.small_ratio_nonvacuous",
-      "lean_statement_sha256": "62cdf1e2aa30cebe8b7c722eed3a516b1c286ad3c59077b83b17fe47911301f1",
-      "informal_statement": "C1. For every n >= 1 and k >= 0 with n < 2 * 2^k, the graph G(n, k) is edgeless, chi(G(n, k)) = 1, and pi(floor(n / 2^k)) = 0.",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C2a",
-      "is_main": false,
-      "lean_theorem": "GcdOmegaGraphChromaticNumber.scaled_clique",
-      "nonvacuous_witness": "GcdOmegaGraphChromaticNumber.Sanity.scaled_clique_nonvacuous",
-      "lean_statement_sha256": "d9c6db9a0f68ed7dadee92908df6c2f103697d95c0e7a9f751cf9a586f7a4f16",
-      "informal_statement": "C2. Whenever 2 * 2^k <= n (i.e., R = floor(n / 2^k) >= 2), scaledClique n k is a clique in G(n, k) of cardinality pi(floor(n / 2^k)) + 1.",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C2b",
-      "is_main": false,
-      "lean_theorem": "GcdOmegaGraphChromaticNumber.chromaticNumber_lower",
-      "nonvacuous_witness": "GcdOmegaGraphChromaticNumber.Sanity.chromaticNumber_lower_nonvacuous",
-      "lean_statement_sha256": "da12253b22c62e6d1e04ea965f9773f8d5aea9c1aad14d3d87e8f2737a8c999c",
-      "informal_statement": "C2. For every n >= 1 and k >= 0 (including the edgeless range), chi(G(n, k)) >= pi(floor(n / 2^k)) + 1.",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    },
-    {
-      "claim_id": "C3",
-      "is_main": false,
-      "lean_theorem": "GcdOmegaGraphChromaticNumber.plateau_scaling",
-      "nonvacuous_witness": "GcdOmegaGraphChromaticNumber.Sanity.plateau_scaling_nonvacuous",
-      "lean_statement_sha256": "74aaf8843dd23fa6113fd48d5669d43a021daf8cca0e7225427426e2de8a26b0",
-      "informal_statement": "C3. Conditional plateau-scaling transfer theorem: for any prime q and reference exponent K satisfying 2^K * q <= 3^K, if the induced subgraph on the nonisolated vertices of G(2^K * q - 1, K) admits a colouring with at most pi(q - 1) + 1 colours, then chi(G(n, k)) <= pi(q - 1) + 1 for G(n, k) whenever 0 < n < 2^k * q and k is nonnegative.",
-      "fidelity": "exact",
-      "counts_as_lean": true
-    }
-  ],
+  "discipline": "pure-math",
+  "sources_sha256": "0c1b1171936e7d22a7ec8ed824537c755789bc35f54829c6653c7e7a02e668dc",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 164,
+    "compared_theorems": 6,
+    "supporting": 158,
+    "note": "GcdOmegaGraphChromaticNumber/Verify.lean runs #print axioms on 164 declarations: the 6 library theorems that prove the statements compared in Challenge.lean and 158 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+  },
   "footgun_signoffs": [
     {
-      "kind": "division_operator",
       "declaration": "GcdOmegaGraphChromaticNumber.chromaticNumber_eq",
-      "justification": "Single occurrence n / 2 ^ k : Nat inside Nat.primeCounting. The divisor 2 ^ k >= 1 for every k : Nat, so there is no division by zero, and Nat division by a positive divisor is the floor of the rational quotient, so n / 2 ^ k = floor(n/2^k) = floor(R). The prose writes pi(floor(n/2^k)) explicitly and defines pi(u) = pi(floor(u)), so the floor is intended. Sound."
+      "kind": "division_operator",
+      "justification": "Uses Nat division n / 2 ^ k. Because 2 ^ k >= 1 for every k : Nat, division by zero never occurs and Nat.div computes exact floor(n / 2^k), matching the source formula pi(floor(n / 2^k)) + 1."
     },
     {
-      "kind": "division_operator",
       "declaration": "GcdOmegaGraphChromaticNumber.chromaticNumber_lower",
-      "justification": "Same occurrence n / 2 ^ k : Nat inside Nat.primeCounting on the left of the ENat inequality. 2 ^ k >= 1, so the value is floor(R), which is what pi(floor(R)) + 1 in the prose lower bound means. Sound."
-    },
-    {
       "kind": "division_operator",
-      "declaration": "GcdOmegaGraphChromaticNumber.scaledClique",
-      "justification": "Occurrence (x.val + 1) / 2 ^ k : Nat inside Nat.Prime, in the conjunct 2 ^ k | x.val + 1 and Nat.Prime ((x.val + 1) / 2 ^ k). The divisor is >= 1 and the same conjunct requires divisibility, so whenever the Prime test can matter the division is exact and (x.val + 1) / 2 ^ k = p with x.val + 1 = 2^k p; when 2^k does not divide x.val + 1 the conjunct is false whatever the floor is. The other disjunct x.val + 1 = 2 ^ k uses no division. Sanity tests composite_not_in_scaledClique (8 = 2 * 4 excluded) and clique_at_eight ({2, 4, 6}) calibrate this. Sound."
+      "justification": "Uses Nat division n / 2 ^ k. Because 2 ^ k >= 1 for every k : Nat, division by zero never occurs and Nat.div computes exact floor(n / 2^k)."
     },
     {
-      "kind": "division_operator",
-      "declaration": "GcdOmegaGraphChromaticNumber.scaled_clique",
-      "justification": "Occurrence n / 2 ^ k : Nat in the card equation, plus the guarded division inside scaledClique. Under 2 * 2 ^ k <= n the value n / 2^k = floor(R) >= 2, and the primes p with 2^k p <= n are exactly the primes p <= floor(R), so card = pi(floor(R)) + 1 is the prose size. The hypothesis itself is multiplicative and has no division. Sanity test clique_inclusive_prime_endpoint (n = 6, k = 1, floor(R) = 3 prime, card 3) checks the inclusive endpoint. Sound."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "GcdOmegaGraphChromaticNumber.small_ratio",
-      "justification": "Occurrence n / 2 ^ k : Nat in the conjunct primeCounting (n / 2 ^ k) = 0. The hypothesis R < 2 is written without division as n < 2 * 2 ^ k, which is exactly R < 2 since 2^k > 0. Under it the floor n / 2^k is 0 or 1, and pi(0) = pi(1) = 0, matching the prose pi(floor(R)) = 0. Sound."
-    },
-    {
-      "kind": "nat_truncating_sub",
       "declaration": "GcdOmegaGraphChromaticNumber.plateau_scaling",
-      "justification": "Two Nat subtractions: 2 ^ K * q - 1 (the plateau size, three times) and q - 1 (inside Nat.primeCounting, twice). The binder q.Prime gives q >= 2, so 2 ^ K * q >= 2 and 2 ^ K * q - 1 >= 1 and q - 1 >= 1; neither truncates, and both equal the integer values 2^K q - 1 and q - 1 in the prose. pi(q - 1) then counts the primes below q, and {0, ..., pi(q-1)} has pi(q-1) + 1 elements, matching Colorable (pi(q-1) + 1). Sound."
+      "kind": "nat_truncating_sub",
+      "justification": "Uses Nat subtraction in 2 ^ K * q - 1 and q - 1. The hypothesis prime : q.Prime implies q >= 2, so q - 1 >= 1 and 2 ^ K * q - 1 >= 1 for every K : Nat; truncating subtraction never underflows."
+    },
+    {
+      "declaration": "GcdOmegaGraphChromaticNumber.scaledClique",
+      "kind": "division_operator",
+      "justification": "Uses Nat division (x.val + 1) / 2 ^ k inside the conjunction 2 ^ k ∣ x.val + 1 ∧ ((x.val + 1) / 2 ^ k).Prime. Since 2 ^ k >= 1 and exact divisibility holds in the same conjunct, neither division by zero nor remainder truncation occurs."
+    },
+    {
+      "declaration": "GcdOmegaGraphChromaticNumber.scaled_clique",
+      "kind": "division_operator",
+      "justification": "Uses Nat division n / 2 ^ k. Because 2 ^ k >= 1 for every k : Nat, division by zero never occurs and Nat.div computes exact floor(n / 2^k)."
+    },
+    {
+      "declaration": "GcdOmegaGraphChromaticNumber.small_ratio",
+      "kind": "division_operator",
+      "justification": "Uses Nat division n / 2 ^ k. Because 2 ^ k >= 1 for every k : Nat, division by zero never occurs and under n < 2 * 2 ^ k the quotient lies in {0, 1}, matching floor(n / 2^k)."
     }
   ],
-  "shipped_source_files": 19
+  "claims": [
+    {
+      "id": "C",
+      "is_main": true,
+      "informal_statement": "C. The exact chromatic number chi(G(n, k)) = pi(floor(n / 2^k)) + 1 for every positive integer n >= 1 and every nonnegative integer k.",
+      "lean_theorem": "GcdOmegaGraphChromaticNumber.chromaticNumber_eq",
+      "lean_statement_sha256": "b34f1a3ec3ca1a208d841024aeac04974f83348720862a12ec532390273b0290",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GcdOmegaGraphChromaticNumber.Sanity.chromaticNumber_eq_nonvacuous",
+      "justification": "Exact match on unrestricted n, k : Nat with 1 <= n. GcdOmegaGraphChromaticNumber.graph n k encodes {1, ..., n} via Fin n with x + 1, y + 1 >= 1 and adjacency x != y and (Nat.gcd (x.val + 1) (y.val + 1)).primeFactorsList.length = k, which equals Omega(gcd(x+1, y+1)) with multiplicity. Nat division n / 2 ^ k is exact floor(n / 2^k), and casting (Nat.primeCounting (n / 2 ^ k) + 1 : Nat) into ENat enforces the exact finite chromatic number. Proved unconditionally with zero external axioms or cited-binder premises."
+    },
+    {
+      "id": "C0",
+      "is_main": false,
+      "informal_statement": "($k=0$.) The colouring $1\\mapsto0$, $x\\ge2\\mapsto\\pi(\\operatorname{lpf}(x))$ is a proper colouring of $G(n,0)$ with colours in $\\{0,\\dots,\\pi(n)\\}$. For $n=1$ the only vertex has colour $0$. For $n\\ge2$ the written colouring in §4 specializes at $k=0$ to this one, with $L$ and $H$ empty, (4.2) vacuous and (4.1) reducing to $\\pi(\\lfloor\\sqrt n\\rfloor)+1\\le\\pi(n)$. Lean proves `coprimeColour_proper` directly for all $n\\ge1$.",
+      "lean_theorem": "GcdOmegaGraphChromaticNumber.coprimeColour_proper",
+      "lean_statement_sha256": "d44be350f4446c3f19b04e7b390660b73e9ac8cbe067047b8795874ad24a14f4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GcdOmegaGraphChromaticNumber.Sanity.coprimeColour_proper_nonvacuous",
+      "justification": "Exact match to the direct k = 0 claim for all n >= 1 (as explicitly noted in the informal claim ledger). coprimeColour maps 1 to 0 and m != 1 to Nat.primeCounting m.minFac (arguments x.val + 1 are always >= 1), and coprimeColour_proper establishes both the palette bound coprimeColour (x.val + 1) <= Nat.primeCounting n (so values lie in {0, ..., pi(n)}, with vertex 1 receiving 0 when n = 1) and properness on graph n 0. Elementary.lean also lifts this to SimpleGraph.Colorable in colorable_k_zero."
+    },
+    {
+      "id": "C1",
+      "is_main": false,
+      "informal_statement": "C1. For every n >= 1 and k >= 0 with n < 2 * 2^k, the graph G(n, k) is edgeless, chi(G(n, k)) = 1, and pi(floor(n / 2^k)) = 0.",
+      "lean_theorem": "GcdOmegaGraphChromaticNumber.small_ratio",
+      "lean_statement_sha256": "62cdf1e2aa30cebe8b7c722eed3a516b1c286ad3c59077b83b17fe47911301f1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GcdOmegaGraphChromaticNumber.Sanity.small_ratio_nonvacuous",
+      "justification": "Exact match. Under 1 <= n and n < 2 * 2 ^ k (exact equivalent of R = n / 2^k < 2), small_ratio proves graph n k = bot (edgeless), (graph n k).chromaticNumber = 1, and Nat.primeCounting (n / 2 ^ k) = 0, giving chi = 1 = pi(floor(R)) + 1."
+    },
+    {
+      "id": "C2a",
+      "is_main": false,
+      "informal_statement": "C2. Whenever 2 * 2^k <= n (i.e., R = floor(n / 2^k) >= 2), scaledClique n k is a clique in G(n, k) of cardinality pi(floor(n / 2^k)) + 1.",
+      "lean_theorem": "GcdOmegaGraphChromaticNumber.scaled_clique",
+      "lean_statement_sha256": "d9c6db9a0f68ed7dadee92908df6c2f103697d95c0e7a9f751cf9a586f7a4f16",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GcdOmegaGraphChromaticNumber.Sanity.scaled_clique_nonvacuous",
+      "justification": "Exact match. The hypothesis 2 * 2 ^ k <= n is equivalent to R = n / 2^k >= 2 (and forces 1 <= n). scaledClique n k filters Fin n for x.val + 1 = 2^k or (2^k | x.val + 1 and ((x.val + 1) / 2^k).Prime), matching {2^k} U {2^k p : p prime, p <= R} inside {1, ..., n}. scaled_clique proves both IsClique and card = Nat.primeCounting (n / 2 ^ k) + 1."
+    },
+    {
+      "id": "C2b",
+      "is_main": false,
+      "informal_statement": "C2. For every n >= 1 and k >= 0 (including the edgeless range), chi(G(n, k)) >= pi(floor(n / 2^k)) + 1.",
+      "lean_theorem": "GcdOmegaGraphChromaticNumber.chromaticNumber_lower",
+      "lean_statement_sha256": "da12253b22c62e6d1e04ea965f9773f8d5aea9c1aad14d3d87e8f2737a8c999c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GcdOmegaGraphChromaticNumber.Sanity.chromaticNumber_lower_nonvacuous",
+      "justification": "Exact match. For all n, k : Nat with 1 <= n (the fixed domain of G(n, k) in the informal claim ledger), chromaticNumber_lower proves ((Nat.primeCounting (n / 2 ^ k) + 1 : Nat) : ENat) <= (graph n k).chromaticNumber, covering both R < 2 and R >= 2."
+    },
+    {
+      "id": "C3",
+      "is_main": false,
+      "informal_statement": "C3. Conditional plateau-scaling transfer theorem: for any prime q and reference exponent K satisfying 2^K * q <= 3^K, if the induced subgraph on the nonisolated vertices of G(2^K * q - 1, K) admits a colouring with at most pi(q - 1) + 1 colours, then chi(G(n, k)) <= pi(q - 1) + 1 for G(n, k) whenever 0 < n < 2^k * q and k is nonnegative.",
+      "lean_theorem": "GcdOmegaGraphChromaticNumber.plateau_scaling",
+      "lean_statement_sha256": "74aaf8843dd23fa6113fd48d5669d43a021daf8cca0e7225427426e2de8a26b0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GcdOmegaGraphChromaticNumber.Sanity.plateau_scaling_nonvacuous",
+      "justification": "Exact match on all hypotheses and target bound: q.Prime, 2 ^ K * q <= 3 ^ K, Colorable (Nat.primeCounting (q - 1) + 1) on the subgraph of graph (2 ^ K * q - 1) K induced by its nonisolated vertices {x | exists y, Adj x y}, and chromaticNumber <= pi(q - 1) + 1 for all n >= 1, k >= 0 with n < 2 ^ k * q."
+    },
+    {
+      "id": "C4",
+      "is_main": false,
+      "informal_statement": "(Plateau certificates.) For each of the 310 primes $q\\le2053$ there is such a colouring, checked pair by pair against the defining predicate. Together with C3 this gives the upper bound for every $(n,k)$ with $R<2053$.",
+      "lean_theorem": null,
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_barrier": "Not exported in Challenge.lean and not materialized for all 310 primes q <= 2053: Lean certifies 46 plateau colourings for 3 <= q <= 211 in GcdOmegaGraphChromaticNumber.Plateaus.plateau_lt_211 (covering 2 <= R < 211; q = 2 is covered by small_ratio) and replaces plateau certificates on [211, 2053) with the nested-rank check in GcdOmegaGraphChromaticNumber.NestedCheck.nc_211_8192.",
+      "justification": "Internal proof step of the written proof whose upper-bound result for R < 2053 is completely proved inside Lean via small_ratio, Plateaus.plateau_lt_211, and NestedCheck.nc_211_8192, without materializing individual plateau colourings for the 263 primes 223 <= q <= 2053 and without exposing an intermediate statement in Challenge.lean."
+    },
+    {
+      "id": "C5",
+      "is_main": false,
+      "informal_statement": "(Four-class colouring.) For every $(n,k)$ the explicit colouring $Z/C/L/H$ of §4, with heavy ranks assigned by the nested-interval lemma (Lemma 4.6), is proper with colours in $\\{0,\\dots,\\pi(\\lfloor R\\rfloor)\\}$ whenever the two rank conditions (4.1) and (4.2) hold at $R$.",
+      "lean_theorem": null,
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_barrier": "Not exported as a frozen theorem in Challenge.lean (fidelity-packet.json). Internally, GcdOmegaGraphChromaticNumber.FourClass proves rank_reservation (Lemma 4.6) and fourClass_upper_of_kfree (constructing the explicit Z/C/L/H colouring under the k-free rank conditions combining Theorem 4.7 and Lemma 4.8) as verified internal proof machinery.",
+      "justification": "Proved internally in GcdOmegaGraphChromaticNumber/FourClass.lean (rank_reservation and fourClass_upper_of_kfree, both verified in Verify.lean), but absent from the frozen Challenge.lean packet, so it is not credited as a packet-bound theorem."
+    },
+    {
+      "id": "C6",
+      "is_main": false,
+      "informal_statement": "(Nested-rank check.) The exact check NC of §6 passes on consecutive closed intervals covering $[2053,32768]$ (and, as an independent second cover, $[211,2053]$). If NC passes on $[X,Y]$ then (4.1) and (4.2) hold for every real $R\\in[X,Y]$ and every $k$.",
+      "lean_theorem": null,
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_barrier": "Not exported in Challenge.lean and uses a different interval range: Lean proves NestedCheck.nc_interval_upper and certifies 18 consecutive intervals covering [211, 8192] in NestedCheck.nc_211_8192, replacing [8192, 32768] with the histogram check in HistCerts.hc_8192_2pow48.",
+      "justification": "Internal proof step of the written proof replaced by Lean's verified tighter handoff: NestedCheck.nc_211_8192 covers [211, 8192] and HistCerts.hc_8192_2pow48 covers [8192, 32768] (and up to 2^48). Not exposed in Challenge.lean."
+    },
+    {
+      "id": "C7",
+      "is_main": false,
+      "informal_statement": "(Histogram check.) The check HC of §7 passes on every bin $j=480,\\dots,7391$ of the grid $g=32$, covering $R\\in[2^{15},2^{231}]$. If HC passes on bin $j$ then (4.1), (4.2) hold for every $R\\in[2^{j/g},2^{(j+1)/g}]$. The exact prime counts are used for arguments $\\le2\\,000\\,000$ and the bounds (RS1), (RS2) above.",
+      "lean_theorem": null,
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_barrier": "Not exported in Challenge.lean and uses different grid/range/prime bounds: Lean proves HistCheck.hc_block_upper and certifies [2^13, 2^28] (g = 24) and [2^27, 2^48] (g = 12) in HistCerts.hc_8192_2pow48 using internal piFast up to D0 = 524,288 and internal Chebyshev bounds (Chebyshev.lean) instead of (RS1)/(RS2), replacing [2^48, 2^231] with AnalyticTail.analytic_tail_ge_2pow48.",
+      "justification": "Internal proof step replaced by Lean's strictly unconditional histogram certificates on [8192, 2^48] (HistCerts.hc_8192_2pow48) plus the analytic tail on [2^48, infinity) (AnalyticTail.analytic_tail_ge_2pow48), eliminating external Rosser-Schoenfeld bounds. Not exposed in Challenge.lean."
+    },
+    {
+      "id": "C8",
+      "is_main": false,
+      "informal_statement": "(Tail.) For $\\log R\\ge160$, conditions (4.1) and (4.2) hold, by an analytic argument using only (RS1), (RS2) and three Euler-product constants checked in exact rational arithmetic.",
+      "lean_theorem": null,
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_barrier": "Not exported in Challenge.lean and uses a different, strictly stronger unconditional proof route: Lean proves AnalyticTail.analytic_tail_ge_2pow48 for all R >= 2^48 (log R >= 48 log 2 ~ 33.27, strictly wider than log R >= 160) using internal elementary Chebyshev bounds (Chebyshev.lean) and six kernel-verified Euler-product/tail bounds (AnalyticTail.analytic_finite_bounds) with no (RS1)/(RS2) assumptions.",
+      "justification": "Internal proof step replaced by Lean's strictly wider, zero-external-hypothesis analytic tail AnalyticTail.analytic_tail_ge_2pow48. Not exposed in Challenge.lean."
+    },
+    {
+      "id": "C9",
+      "is_main": false,
+      "informal_statement": "(Coverage.) The ranges $R<2$, $2\\le R<2053$, $[2053,32768]$, $[2^{15},2^{231}]$ and $[e^{160},\\infty)$ cover $(0,\\infty)$, since $231\\log2>160$.",
+      "lean_theorem": null,
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_barrier": "Not exported as a separate theorem in Challenge.lean; Lean's chromaticNumber_eq (GcdOmegaGraphChromaticNumber/Basic.lean) replaces this specific five-interval cover with its own exhaustive five-regime partition of (0, infinity): R < 2, [2, 211), [211, 8192], [8192, 2^48], and [2^48, infinity).",
+      "justification": "Internal regime-gluing step of the written proof replaced directly by the exhaustive five-regime case split inside GcdOmegaGraphChromaticNumber.chromaticNumber_eq (Basic.lean)."
+    }
+  ],
+  "external_hypotheses": []
 }

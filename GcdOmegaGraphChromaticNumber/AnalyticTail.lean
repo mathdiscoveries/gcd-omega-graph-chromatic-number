@@ -21,7 +21,7 @@ import Mathlib.Tactic.NormNum
 `χ(G(n, k)) ≤ π(⌊n / 2^k⌋) + 1` for all `n, k` with `(n : ℚ) / 2^k ≥ 2^{48}`.
 
 Architecture:
-1. Finite Rankin trick via `Finset.prod_sum` + finite geometric sums (zero `tsum`)
+1. Finite Rankin trick via `Fintype.prod_sum` in reverse and finite geometric sums (zero `tsum`)
 2. Dyadic analytic bounds above `D0 = 524,288`:
    - `F1(⌊y⌋) ≤ (8 / 10000) * (log y)^5` (C = 5 dyadic step via `Chebyshev`)
    - `tail1Fin ⌊T⌋ ⌊U⌋ ≤ (4 / 1000) * (log (2*T))^4 / T`
@@ -121,9 +121,8 @@ private lemma listW_rpow_neg_eq_prod_count {P : ℕ} {α : ℝ} :
       rw [List.count_cons_of_ne (Ne.symm hne)]
     exact hprod_step.symm
 
-/-- Finite Rankin trick: for `α > 0`, odd prime `P`, `X > 0`, and any finite set `A` of
-nonempty `P`-smooth odd-prime lists with `listW S ≤ X`,
-`|A| ≤ X^α * (∏_{3 ≤ p ≤ P} (1 - (2/p)^α)⁻¹ - 1)`. -/
+/-- The finite Rankin argument encodes each nonempty nondecreasing list of odd primes
+by its multiplicities. The natural cutoff `P` bounds each prime in the list. -/
 private lemma rankin_odd_prime_lists {α X : ℝ} (hα : 0 < α) (hX : 0 < X) (P : ℕ)
     (A : Finset (List ℕ))
     (hA : ∀ S ∈ A, IsOddPrimeList S ∧ S ≠ [] ∧ (∀ p ∈ S, p ≤ P) ∧ ((listW S : ℚ) : ℝ) ≤ X) :

@@ -236,7 +236,8 @@ def enumOdd (N K fuel2 : ℕ) : ℕ → List ℕ → ℕ → ℕ → List ℕ �
       (fun avail' p => enumOdd N K fuel2 rem avail' (prod * p) (s + 1) (p :: psRev))
       prod lim avail
 
-/-- Canonical factored enumeration of `I(2^K * q - 1, K)`. -/
+/-- Candidate factorizations for `graph (2^K * q - 1) K`. For prime `q ≤ D0` with
+`2^K * q ≤ 3^K`, these cover every nonisolated vertex. -/
 def enumNonIso (q K : ℕ) : List (ℕ × List ℕ) :=
   let N := (1 <<< K) * q - 1
   enumOdd N K (K + q + 2) K (oddPrimesLt q) 1 0 []
@@ -398,7 +399,8 @@ private lemma enumOdd_complete {N K fuel2 v : ℕ}
         · exact Or.inr (by simpa [mul_assoc] using h2))
     simpa [List.append_assoc, List.length_append, List.prod_append, List.reverse_append] using hih
 
-/-- Every nonisolated vertex of `graph (2^K * q - 1) K` appears in factored form in `enumNonIso q K`. -/
+/-- For prime `q ≤ D0` with `2^K * q ≤ 3^K`, every nonisolated vertex of
+`graph (2^K * q - 1) K` appears in factored form in `enumNonIso q K`. -/
 lemma mem_enumNonIso_of_noniso {q K : ℕ} (hqD0 : q ≤ D0) (hq : q.Prime)
     (hscale : 2 ^ K * q ≤ 3 ^ K) {x : Fin (2 ^ K * q - 1)}
     (hnoniso : ∃ y, (graph (2 ^ K * q - 1) K).Adj x y) :

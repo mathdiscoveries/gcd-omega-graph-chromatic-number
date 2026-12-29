@@ -45,7 +45,7 @@ def IsOddPrimeList (L : List ℕ) : Prop :=
 /-- Weight `w(Q) = ∏_{q ∈ Q} (q / 2)` as an exact rational. -/
 def listW (L : List ℕ) : ℚ := (L.prod : ℚ) / (2 : ℚ) ^ L.length
 
-/-- Largest element of a list (`0` if empty); equals the maximum for sorted nonempty lists. -/
+/-- Last entry of the list, or `0` if empty. For a nonempty nondecreasing list it is the maximum. -/
 def listMax (L : List ℕ) : ℕ := L.getLastD 0
 
 /-- Prefix weight `V(Q) = w(Q \ {P(Q)}) = listW Q.dropLast`. -/
@@ -794,10 +794,12 @@ lemma floor_div_two_pow (n k : ℕ) :
 
 /-! ## Section 5: Master Theorem 4.7 + Lemma 4.8 (`fourClass_upper_of_kfree`) -/
 
-/-- Master `k`-free four-class colouring theorem (Theorem 4.7 + Lemma 4.8).
-Given `2 * 2^k ≤ n` and any threshold function `T : List ℕ → ℕ` on heavy odd-prime lists
-dominating light/core conflicts and satisfying Hall's condition on finite subsets of `IsHeavyQ R`,
-`graph n k` has chromatic number at most `π(n / 2^k) + 1`. -/
+/-- The `k`-free four-class colouring theorem (Theorem 4.7 and Lemma 4.8).
+For `R = n / 2^k ≥ 2`, suppose every `IsLightQ R Q` satisfies
+`π(⌊√R⌋) + 1 + listSigma Q ≤ π(⌊R⌋)`. On heavy lists, `T` must bound the
+conflicting light ranks, the core ranks and `π(⌊√R⌋)` from above and satisfy
+Hall's condition on every finite subset of `IsHeavyQ R`. Under these hypotheses
+the chromatic number of `graph n k` is at most `π(⌊R⌋) + 1`. -/
 theorem fourClass_upper_of_kfree (n k : ℕ) (_hR2 : 2 * 2 ^ k ≤ n) (T : List ℕ → ℕ)
     (hlight : ∀ Q, IsLightQ ((n : ℚ) / (2 : ℚ) ^ k) Q →
       Nat.primeCounting (Nat.sqrt (n / 2 ^ k)) + 1 + listSigma Q ≤ Nat.primeCounting (n / 2 ^ k))

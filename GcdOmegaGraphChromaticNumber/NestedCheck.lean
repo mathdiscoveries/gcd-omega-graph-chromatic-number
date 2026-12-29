@@ -12,9 +12,10 @@ import Mathlib.Tactic.Linarith
 /-!
 # Section 6: Nested-rank check NC (regime `211 ≤ n / 2^k ≤ 8192`)
 
-Pure-kernel implementation and soundness proof (Lemmas 6.1–6.2) of the nested-rank
-check NC. `checkNC X Y` accepts any interval with `2 ≤ X ≤ Y ≤ 32768`, and
-`nc_interval_upper` turns each accepted interval into the chromatic upper bound on it.
+The nested-rank checker `checkNC X Y` (Lemmas 6.1–6.2) first tests
+`2 ≤ X ≤ Y ≤ 32768`, then checks the light-rank and Hall inequalities.
+If `checkNC X Y = true`, `nc_interval_upper` gives the chromatic upper
+bound for `X ≤ n / 2^k ≤ Y` with the ratio taken in ℚ.
 `NestedCerts` certifies 18 consecutive intervals covering `[211, 8192]`, proving
 `nc_211_8192`:
 
@@ -766,7 +767,7 @@ theorem nc_interval_upper {X Y : ℕ} (hchk : checkNC X Y = true)
       omega
     refine ⟨h32, mem_enumNC_of_valid hY32 hSodd hSne ?_⟩
     intro u v q huv
-    -- u.prod / 2^u.length * (q/2) * P^2 ≤ V(S) * P^2 ≤ R ≤ Y -> u.prod * q^2 ≤ 2 * Y * 2^u.length (even sharper!)
+    -- listW u * (q/2) * P^2 ≤ listW S * P^2 = listV Q * P^2 ≤ R ≤ Y.
     have hV_ge : (u.prod : ℚ) / (2 : ℚ) ^ u.length * ((q : ℚ) / 2) ≤ listV Q := by
       rw [listV_eq_prod_div_pow2]
       change (u.prod : ℚ) / (2 : ℚ) ^ u.length * ((q : ℚ) / 2) ≤ (S.prod : ℚ) / (2 : ℚ) ^ S.length
@@ -996,7 +997,7 @@ theorem nc_interval_upper {X Y : ℕ} (hchk : checkNC X Y = true)
               have hlast_le_P : listMax S ≤ P := by
                 have hp := hodd.1; rw [← hQdecomp] at hp
                 exact (List.pairwise_append.mp hp).2.2 (listMax S) (listMax_mem hSne) P (by simp)
-              -- P^2 ≤ Y / V(S) = Y * 2^S.length / S.prod
+              -- P^2 ≤ ⌊Y / listV Q⌋ = ⌊Y * 2^S.length / S.prod⌋ since S = Q.dropLast.
               have hS_prod_pos : 0 < S.prod := by
                 have h32 : 3 * 2 ^ S.length ≤ S.prod * 2 := (hHeavy_prefix Q ⟨hodd, hlen2, hVP2⟩).1
                 have : 0 < 3 * 2 ^ S.length := by positivity

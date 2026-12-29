@@ -16,9 +16,10 @@ import Mathlib.Tactic.NormNum
 /-!
 # Section 7: Pure-kernel histogram check HC (`2^{13} ≤ n / 2^k ≤ 2^{48}`)
 
-Zero-root, zero-`x^128`, linear-time list-shift DP verifier covering any range
-`[2^{E_start}, 2^{E_end}]` (`E_end ≤ 48`) on grid `g`; `HistCerts` applies it from
-`E_start = 13` (`8192`, certificate `hc_13_28`) to `E_end = 48`, using:
+The DP verifier uses linear-time list shifts. For `2 ≤ g` and `2 ≤ E_start < E_end`,
+a successful `checkHCBlock g E_start E_end aLo aHi` certifies the chromatic upper
+bound for `2^E_start ≤ n / 2^k ≤ 2^E_end` with the ratio taken in ℚ.
+`HistCerts` covers `[2^13, 2^48]` in two blocks using the following ingredients.
 - `PrimeSieve.piFast` for `x ≤ D0 = 524,288`
 - `Chebyshev.{pi_lower_524288, pi_upper_524288, pi_lower_1e8, pi_upper_1e8}` above `D0`
 - Exact `pow2Lo` / `pow2Hi` tables (`S = 100,000`) verified in `decide +kernel`
@@ -356,7 +357,7 @@ lemma pow2_le_pow2Hi_pow {g : ℕ} {aLo aHi : List ℕ}
           mul_le_mul_of_nonneg_right h1 (by positivity)
   exact le_trans hlhs hpow
 
-/-! ## Section 3: Linear-time list-shift DP and stars-and-bars counting (Lemmas 7.2–7.3) -/
+/-! ## Section 3: DP with linear-time list shifts and stars-and-bars counting (Lemmas 7.2–7.3) -/
 
 /-- Linear-time `acc[t] + (if shiftBy ≤ t then c * src[t - shiftBy] else 0)`. -/
 def addScaledShiftGo (c : ℕ) : ℕ → List ℕ → List ℕ → List ℕ
@@ -1315,9 +1316,10 @@ private lemma rankWeight_mono {g bmax r₁ r₂ : ℕ} {aHi : List ℕ}
   have h2 := rankWeight_spec (by omega) hrU
   exact (rankWeight_le_iff hr1 (le_trans hle hrU) h2.2.1).mpr (le_trans hle h2.2.2.1)
 
-/-- Soundness of `computeHist` (Lemma 7.3): any finite set `s` of heavy lists `IsHeavyQ R Q`
-with `R^g ≤ 2^J` (`2 ≤ g`, `J ≤ Jmax`, `u_{bmax} < 2^64`) satisfies
-`s.card ≤ (computeHist g Jmax aHi).getD J 0`. -/
+/-- Soundness of `computeHist` (Lemma 7.3). Assume `2 ≤ g`, `checkPow2Table g aLo aHi = true`,
+`2 * g ≤ Jmax`, `J ≤ Jmax` and `pow2Hi g aHi (g + b + 1) - 1 < 2^64` for every
+`b ≤ (Jmax - 2 * g) / 2`. For positive rational `R` with `R^g ≤ 2^J`, every finite set
+`s` of `IsHeavyQ R` lists satisfies `s.card ≤ (computeHist g Jmax aHi).getD J 0`. -/
 theorem card_heavy_le_computeHist {g Jmax J : ℕ} {aLo aHi : List ℕ}
     (hg2 : 2 ≤ g)
     (htab : checkPow2Table g aLo aHi = true)
@@ -2269,7 +2271,7 @@ theorem hc_block_upper {g E_start E_end : ℕ} {aLo aHi : List ℕ}
   have hRg_hi : R ^ g ≤ (2 : ℚ) ^ Jmax := by
     calc R ^ g ≤ ((2 : ℚ) ^ E_end) ^ g := pow_le_pow_left₀ (le_of_lt hR_pos) hhi g
       _ = (2 : ℚ) ^ Jmax := by rw [← pow_mul]
-  -- Locate the unique bin `j ∈ [Jmin, Jmax)` with `2^j ≤ R^g ≤ 2^(j + 1)`
+  -- Choose the largest `j` in `[Jmin, Jmax)` with `2^j ≤ R^g`. Then `R^g ≤ 2^(j+1)`.
   let bins := (Finset.Ico Jmin Jmax).filter (fun i => (2 : ℚ) ^ i ≤ R ^ g)
   have hJmin_mem : Jmin ∈ bins := by
     simp only [bins, Finset.mem_filter, Finset.mem_Ico]

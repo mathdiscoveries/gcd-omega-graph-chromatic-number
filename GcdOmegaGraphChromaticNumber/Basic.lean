@@ -20,9 +20,9 @@ Complete 100% pure-kernel formalization of all 6 frozen theorems in `Challenge.l
   (re-exported from `GcdOmegaGraphChromaticNumber.Elementary`)
 - `chromaticNumber_eq`: exact chromatic number `χ(G(n, k)) = π(⌊n / 2^k⌋) + 1` for all `n ≥ 1, k ≥ 0`,
   assembled unconditionally across five exhaustive regimes:
-  1. `n / 2^k < 2`: edgeless (`Elementary.small_ratio`)
-  2. `2 ≤ n / 2^k < 211`: 46 pure-kernel plateau certificates (`PlateauCerts.plateau_lt_211`)
-  3. `211 ≤ n / 2^k` and `n / 2^k ≤ 8192`: 18 pure-kernel nested checks (`NestedCerts.nc_211_8192`)
+  1. `n / 2^k < 2`: edgeless (`small_ratio`)
+  2. `2 ≤ n / 2^k < 211`: 46 pure-kernel plateau certificates (`Plateaus.plateau_lt_211`)
+  3. `211 ≤ n / 2^k` and `n / 2^k ≤ 8192`: 18 pure-kernel nested checks (`NestedCheck.nc_211_8192`)
   4. `8192 ≤ n / 2^k ≤ 2^{48}`: 2 pure-kernel histogram DP certificates (`HistCerts.hc_8192_2pow48`)
   5. `2^{48} ≤ n / 2^k`: zero-integral elementary analytic tail (`AnalyticTail.analytic_tail_ge_2pow48`)
 
