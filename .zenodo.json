@@ -6,7 +6,7 @@
     }
   ],
   "title": "Chromatic number pi(n/2^k) + 1 on {1, ..., n} (n >= 1, k >= 0) for the graph joining x and y when gcd(x, y) has exactly k prime factors",
-  "description": "Lean 4 + Mathlib formalization (gcd-omega-graph-chromatic-number; zero sorry, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization (gcd-omega-graph-chromatic-number; zero sorry in the proved library, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -60,6 +60,26 @@
     },
     {
       "identifier": "https://doi.org/10.1215/ijm/1255631807",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1051/ro/2025030",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1142/s2811007226500185",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.14445/22315373/ijmtt-v66i2p513",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.47443/dml.2024.045",
       "relation": "references",
       "resource_type": "publication-article"
     }
