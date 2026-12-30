@@ -3,6 +3,14 @@
   "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
+      "path": ".zenodo.json",
+      "source_sha256": "fa419ba238eca1781250c92888d73dd2cddca06fd59db526c73d79944c469da1",
+      "source_lines": 88,
+      "reader_sha256": "64e6e5b122b8076aae867bacda10a4651a9d43768eafbedda0689c6fd1e5d4a3",
+      "reader_lines": 133,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "GcdOmegaGraphChromaticNumber/AnalyticTail.lean",
       "source_sha256": "19232d11481207bf132fd142b0b52176572a24a8098800bdf16175a6ca19ed2f",
       "source_lines": 1810,
@@ -1262,9 +1270,9 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "e84e9180b3cd42b646cdf3a7b6178143885207e79e9df2eae2196d13ed505508",
+      "source_sha256": "13a9148727ef9b16f8606abf95668e695d794454757ae5eb522b4eeb770f329c",
       "source_lines": 41,
-      "reader_sha256": "420dd22b6cecf3aae822664db02409f51ba2ae5db0adb6503b4ddeaafa432004",
+      "reader_sha256": "809deae853380d9fd003c0264869c05ffb4c419371c6c8a9f3f86999418e6595",
       "reader_lines": 43,
       "summary": "reader checksum note added"
     },
@@ -1287,9 +1295,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "ba36dcfffd7e9d3a70f69855df47a4aac9fe5687337543cbe4d845ccbb351c28",
+      "source_sha256": "3331e263f54480e31d6b2567fd63d36486918d111d304d18ab27a6803d281d54",
       "source_lines": 280,
-      "reader_sha256": "ffbe6873ef1b8890cc20c40b48986210c256b8b289c9f07677d7ca01a6c64eb5",
+      "reader_sha256": "6c2c774706dc7ce65c65e2e33ee8f821957b81482196a2cddfb9fbfa3d1a41df",
       "reader_lines": 278,
       "summary": "standalone reader metadata export"
     },
